@@ -1,0 +1,2726 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chacal.Relojes | Alta Relojería &amp; Accesorios Curados</title>
+  <meta name="description" content="Chacal.Relojes — Catálogo oficial de alta relojería, Rolex AAA, Poedagar, Casio Vintage, G-Shock, relojes de dama y billeteras con stock verificado." />
+
+  <!-- Tipografías Google Fonts: Cormorant Garamond (Editorial), Plus Jakarta Sans (Interfaz) & JetBrains Mono (SKUs y Métricas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración de Paleta Arquitectónica y Tipografías -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#08080A',
+            graphite: '#111216',
+            graphiteLight: '#181A20',
+            ivory: '#F3EFE6',
+            ink: '#0E0E10',
+            gold: '#D4AF37',
+            goldBright: '#E5C158',
+            goldMuted: '#9E7B1E',
+            offwhite: '#F6F4EF',
+            steel: '#9CA3AF'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       REGLAS BASE Y PREVENCIÓN ESTRICTA DE DESBORDE HORIZONTAL EN MÓVIL
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      background-color: #08080A;
+      color: #F6F4EF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ocultar scrollbar nativa en la barra de filtros horizontales táctiles */
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* =====================================================================
+       1. BARRA SUPERIOR FIJA DE PROGRESO DE SCROLL (3PX EN ORO CEPILLADO)
+       ===================================================================== */
+    #scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 9999;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    #scroll-progress-bar {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8F6D17 0%, #D4AF37 50%, #F7E49C 90%, #D4AF37 100%);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.9);
+      will-change: width;
+    }
+
+    /* =====================================================================
+       TEXTURAS ARQUITECTÓNICAS Y ACABADOS METÁLICOS
+       ===================================================================== */
+    .bg-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .hero-ambient {
+      background:
+        radial-gradient(circle at 75% 42%, rgba(212, 175, 55, 0.14) 0%, rgba(8, 8, 10, 0) 58%),
+        radial-gradient(circle at 18% 80%, rgba(212, 175, 55, 0.05) 0%, rgba(8, 8, 10, 0) 50%);
+    }
+
+    .text-gold-metallic {
+      background: linear-gradient(135deg, #F8E7A6 0%, #D4AF37 48%, #A6811E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Botón principal en oro cepillado con alineación óptica centrada */
+    .btn-gold-arch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      background: linear-gradient(135deg, #E8C967 0%, #D4AF37 52%, #B28C21 100%);
+      color: #08080A;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-gold-arch:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px -6px rgba(212, 175, 55, 0.45);
+    }
+
+    /* Rotación horológica lenta para el bisel SVG del Hero */
+    @keyframes dialRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes dialRotateReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .animate-dial-slow {
+      animation: dialRotate 75s linear infinite;
+      transform-origin: center;
+    }
+
+    .animate-dial-reverse {
+      animation: dialRotateReverse 110s linear infinite;
+      transform-origin: center;
+    }
+
+    /* Cinta horizontal continua (Marquee) */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 36s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Tarjetas de catálogo */
+    .vault-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .vault-card:hover:not(.is-sold-out) {
+      transform: translateY(-3px);
+      border-color: rgba(212, 175, 55, 0.6);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.9), 0 0 22px -8px rgba(212, 175, 55, 0.18);
+    }
+
+    /* Drawer lateral del carrito */
+    #cart-drawer {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Scrollbar refinada en escritorio */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08080A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #23262F;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body class="selection:bg-gold selection:text-obsidian">
+
+  <!-- =====================================================================
+       1. BARRA SUPERIOR FIJA DE PROGRESO DE SCROLL (3PX, 0% -> 100%)
+       ===================================================================== -->
+  <div id="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- =====================================================================
+       2. HEADER COMPACTO MOBILE-FIRST SIN DESBORDES NI DESALINEACIONES
+       ===================================================================== -->
+  <header class="sticky top-[3px] z-40 w-full bg-obsidian/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+        
+        <!-- Logo 'CHACAL.RELOJES' a la izquierda -->
+        <a href="#inicio" class="inline-flex items-center gap-2 sm:gap-3 group focus:outline-none min-w-0">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-gold/55 bg-graphite inline-flex items-center justify-center shrink-0 group-hover:border-gold transition-colors">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="8.5"></circle>
+              <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+              <path d="M12 6.5V12l3.5 2"></path>
+              <path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col justify-center min-w-0">
+            <span class="font-serif text-[16px] sm:text-2xl font-bold tracking-[0.08em] sm:tracking-[0.14em] leading-none text-offwhite group-hover:text-gold transition-colors truncate">
+              CHACAL<span class="text-gold">.</span>RELOJES
+            </span>
+            <span class="hidden sm:block font-mono text-[10px] uppercase tracking-[0.24em] leading-none text-steel mt-1.5">
+              Alta Relojería &amp; Accesorios
+            </span>
+          </div>
+        </a>
+
+        <!-- Navegación Central Desktop -->
+        <nav class="hidden lg:flex items-center justify-center gap-1" aria-label="Navegación principal">
+          <a href="#catalogo" onclick="seleccionarFiltroDesdeNav('Todos')" class="inline-flex items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none text-offwhite/80 hover:text-gold transition-colors">
+            La Bóveda
+          </a>
+          <a href="#catalogo" onclick="seleccionarFiltroDesdeNav('Destacados')" class="inline-flex items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none text-offwhite/80 hover:text-gold transition-colors">
+            Destacados
+          </a>
+          <a href="#catalogo" onclick="seleccionarFiltroDesdeNav('Casio Vintage')" class="inline-flex items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none text-offwhite/80 hover:text-gold transition-colors">
+            Casio Vintage
+          </a>
+          <a href="#servicios" class="inline-flex items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none text-offwhite/80 hover:text-gold transition-colors">
+            Taller &amp; Oficio
+          </a>
+          <a href="#contacto" class="inline-flex items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none text-offwhite/80 hover:text-gold transition-colors">
+            Contacto
+          </a>
+        </nav>
+
+        <!-- Acciones Derecha: Indicador porcentual técnico ('00%' - '100%') + Carrito con contador dorado -->
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          
+          <!-- Indicador Porcentual Técnico Sincronizado -->
+          <div class="inline-flex items-center justify-center gap-1.5 h-11 px-2 sm:px-3 rounded border border-white/10 bg-graphite" title="Progreso de lectura">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
+            <span id="scroll-percent-display" class="font-mono text-[10px] sm:text-[11px] tracking-wider leading-none text-gold tabular-nums">
+              00%
+            </span>
+          </div>
+
+          <!-- Botón de Carrito con Contador Dorado en Vivo -->
+          <button
+            type="button"
+            onclick="abrirCarrito()"
+            aria-label="Abrir bolsa de pedido"
+            class="relative inline-flex items-center justify-center gap-2 h-11 px-3 sm:px-4 rounded border border-gold/55 bg-graphite hover:bg-gold hover:text-obsidian text-offwhite transition-all group"
+          >
+            <svg class="w-4 h-4 text-gold group-hover:text-obsidian transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.14em] leading-none">
+              Bolsa
+            </span>
+            <span
+              id="cart-badge"
+              class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-obsidian group-hover:bg-obsidian group-hover:text-gold font-mono text-[11px] font-semibold leading-none tabular-nums transition-colors"
+            >
+              0
+            </span>
+          </button>
+
+          <!-- Botón Menú Móvil -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Abrir menú de navegación"
+            class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-white/15 bg-graphite text-offwhite hover:text-gold hover:border-gold transition-colors"
+          >
+            <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-graphite border-b border-gold/25 px-4 pt-3 pb-6 space-y-1.5">
+      <a href="#catalogo" onclick="seleccionarFiltroDesdeNav('Todos'); cerrarMenuMovil();" class="flex items-center justify-between min-h-[44px] px-4 py-3 rounded text-sm font-medium text-offwhite hover:bg-obsidian hover:text-gold transition-colors">
+        <span class="leading-none">La Bóveda — Catálogo</span>
+        <span class="font-mono text-xs leading-none text-gold">01</span>
+      </a>
+      <a href="#catalogo" onclick="seleccionarFiltroDesdeNav('Destacados'); cerrarMenuMovil();" class="flex items-center justify-between min-h-[44px] px-4 py-3 rounded text-sm font-medium text-offwhite hover:bg-obsidian hover:text-gold transition-colors">
+        <span class="leading-none">Piezas Destacadas</span>
+        <span class="font-mono text-xs leading-none text-gold">02</span>
+      </a>
+      <a href="#catalogo" onclick="seleccionarFiltroDesdeNav('Casio Vintage'); cerrarMenuMovil();" class="flex items-center justify-between min-h-[44px] px-4 py-3 rounded text-sm font-medium text-offwhite hover:bg-obsidian hover:text-gold transition-colors">
+        <span class="leading-none">Casio Vintage &amp; G-Shock</span>
+        <span class="font-mono text-xs leading-none text-gold">03</span>
+      </a>
+      <a href="#servicios" onclick="cerrarMenuMovil()" class="flex items-center justify-between min-h-[44px] px-4 py-3 rounded text-sm font-medium text-offwhite hover:bg-obsidian hover:text-gold transition-colors">
+        <span class="leading-none">Taller &amp; Oficio</span>
+        <span class="font-mono text-xs leading-none text-gold">04</span>
+      </a>
+      <a href="#contacto" onclick="cerrarMenuMovil()" class="flex items-center justify-between min-h-[44px] px-4 py-3 rounded text-sm font-medium text-offwhite hover:bg-obsidian hover:text-gold transition-colors">
+        <span class="leading-none">Contacto &amp; Concierge</span>
+        <span class="font-mono text-xs leading-none text-gold">05</span>
+      </a>
+      <div class="pt-3 mt-2 border-t border-white/10">
+        <!-- EDITAR DATOS DE CONTACTO AQUÍ: Se actualiza automáticamente desde CONFIG_CONTACTO -->
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-whatsapp-link
+          class="w-full min-h-[46px] rounded btn-gold-arch font-mono text-xs font-semibold uppercase tracking-[0.16em]"
+        >
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       3. HERO COMPACTO EN MÓVIL CON BISEL HOROLÓGICO SVG ROTATORIO
+       ===================================================================== -->
+  <section id="inicio" class="relative overflow-hidden bg-obsidian bg-arch-grid hero-ambient pt-6 pb-10 sm:pt-12 sm:pb-18 lg:py-22 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+        
+        <!-- Columna Editorial Izquierda -->
+        <div class="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left">
+          
+          <!-- Etiqueta Técnica Superior -->
+          <div class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-full bg-graphite border border-gold/35 mb-4 sm:mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse shrink-0"></span>
+            <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em] leading-none text-gold">
+              Curaduría Horológica &amp; Accesorios
+            </span>
+          </div>
+
+          <!-- Titular Display Editorial -->
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-tight text-offwhite">
+            Precisión
+            <span class="block italic font-medium text-gold-metallic">que trasciende</span>
+            el tiempo.
+          </h1>
+
+          <!-- Línea Arquitectónica -->
+          <div class="w-full max-w-md flex items-center gap-3 my-4 sm:my-6">
+            <span class="h-[1px] flex-1 bg-gradient-to-r from-gold/60 to-transparent"></span>
+            <span class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] leading-none text-steel whitespace-nowrap">
+              ROLEX AAA • POEDAGAR • CASIO • G-SHOCK
+            </span>
+            <span class="h-[1px] flex-1 bg-gradient-to-l from-gold/60 to-transparent lg:hidden"></span>
+          </div>
+
+          <p class="text-sm sm:text-lg text-steel max-w-xl leading-relaxed font-light">
+            En <strong class="text-offwhite font-medium">Chacal.Relojes</strong> curamos piezas icónicas de relojería y marroquinería con stock verificado en tiempo real y garantía escrita.
+          </p>
+
+          <!-- Llamada a la acción directa al catálogo -->
+          <div class="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 mt-5 sm:mt-8">
+            <a
+              href="#catalogo"
+              class="min-h-[48px] px-7 py-3.5 rounded btn-gold-arch font-mono text-xs font-semibold uppercase tracking-[0.15em] gap-2.5"
+            >
+              <span>Explorar Catálogo</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <a
+              href="#servicios"
+              class="inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-3.5 rounded bg-graphite border border-white/20 text-offwhite hover:border-gold hover:text-gold font-mono text-xs font-medium uppercase tracking-[0.15em] leading-none transition-all"
+            >
+              <span>Taller &amp; Oficio</span>
+            </a>
+          </div>
+
+          <!-- Franja de Especificaciones Inferiores (Oculta en móviles muy bajos para evitar exceso de altura, visible desde sm) -->
+          <div class="hidden sm:grid w-full max-w-xl grid-cols-3 divide-x divide-white/10 border-t border-white/10 mt-10 pt-6">
+            <div class="pr-3">
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] leading-none text-gold block">01 / STOCK</span>
+              <p class="text-sm text-offwhite/90 font-medium mt-1.5">En Tiempo Real</p>
+            </div>
+            <div class="px-5">
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] leading-none text-gold block">02 / GARANTÍA</span>
+              <p class="text-sm text-offwhite/90 font-medium mt-1.5">Respaldo Escrito</p>
+            </div>
+            <div class="pl-5">
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] leading-none text-gold block">03 / ENTREGA</span>
+              <p class="text-sm text-offwhite/90 font-medium mt-1.5">Retiro &amp; Envíos</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Visual Derecha: Bisel Horológico SVG Rotatorio Contenido (Compacto en Móvil) -->
+        <div class="lg:col-span-5 relative flex items-center justify-center">
+          <div class="relative w-full max-w-[210px] sm:max-w-[330px] lg:max-w-[400px] mx-auto flex items-center justify-center">
+            
+            <!-- Bisel Horológico SVG Rotatorio Animado -->
+            <svg
+              class="w-full h-full scale-[1.06] absolute pointer-events-none opacity-45"
+              viewBox="0 0 500 500"
+              fill="none"
+              aria-hidden="true"
+            >
+              <g class="animate-dial-slow">
+                <circle cx="250" cy="250" r="236" stroke="#D4AF37" stroke-width="1" stroke-dasharray="3 9" />
+                <circle cx="250" cy="250" r="222" stroke="#D4AF37" stroke-width="0.6" stroke-opacity="0.5" />
+                <line x1="250" y1="8" x2="250" y2="26" stroke="#D4AF37" stroke-width="1.5" />
+                <line x1="250" y1="474" x2="250" y2="492" stroke="#D4AF37" stroke-width="1.5" />
+                <line x1="8" y1="250" x2="26" y2="250" stroke="#D4AF37" stroke-width="1.5" />
+                <line x1="474" y1="250" x2="492" y2="250" stroke="#D4AF37" stroke-width="1.5" />
+                <text x="250" y="42" fill="#D4AF37" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" letter-spacing="2">60</text>
+                <text x="458" y="254" fill="#D4AF37" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" letter-spacing="2">15</text>
+                <text x="250" y="465" fill="#D4AF37" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" letter-spacing="2">30</text>
+                <text x="42" y="254" fill="#D4AF37" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" letter-spacing="2">45</text>
+              </g>
+              <g class="animate-dial-reverse">
+                <circle cx="250" cy="250" r="196" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="1 14" />
+              </g>
+            </svg>
+
+            <!-- Marco Principal de Imagen del Reloj Destacado (aspect-square en móvil para compactar altura) -->
+            <div class="relative w-full aspect-square sm:aspect-[4/5] rounded-xl overflow-hidden bg-graphite border border-gold/40 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.95)]">
+              <!-- REEMPLAZAR IMAGEN AQUÍ: Guardá tu foto principal como img/hero-reloj.jpg -->
+              <img
+                src="img/hero-reloj.jpg"
+                alt="Reloj destacado Chacal.Relojes"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+              />
+
+              <!-- Fallback Arquitectónico SVG/CSS cuando img/hero-reloj.jpg aún no está cargada -->
+              <div class="hidden w-full h-full flex flex-col items-center justify-center p-4 sm:p-8 text-center bg-gradient-to-b from-graphiteLight via-obsidian to-graphite">
+                <svg class="w-20 h-20 sm:w-32 sm:h-32 text-gold/80 mb-2 sm:mb-4" viewBox="0 0 160 160" fill="none">
+                  <rect x="56" y="6" width="48" height="24" rx="4" stroke="currentColor" stroke-width="1.4" />
+                  <rect x="56" y="130" width="48" height="24" rx="4" stroke="currentColor" stroke-width="1.4" />
+                  <circle cx="80" cy="80" r="52" stroke="currentColor" stroke-width="2" />
+                  <circle cx="80" cy="80" r="44" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 6" />
+                  <circle cx="80" cy="80" r="3" fill="currentColor" />
+                  <path d="M80 48V80L102 93" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                  <text x="80" y="112" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle" letter-spacing="2">CHACAL</text>
+                </svg>
+                <span class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-gold">SELECCIÓN CURADA</span>
+                <p class="font-serif text-lg sm:text-2xl text-offwhite mt-0.5">Chacal.Relojes</p>
+              </div>
+
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/15 to-transparent pointer-events-none"></div>
+
+              <!-- Esquinas arquitectónicas doradas -->
+              <span class="absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-gold/80 pointer-events-none"></span>
+              <span class="absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-gold/80 pointer-events-none"></span>
+
+              <!-- Etiqueta Flotante Compacta -->
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 p-2.5 sm:p-3.5 rounded-lg bg-obsidian/90 backdrop-blur-md border border-gold/35 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="font-mono text-[8px] sm:text-[10px] uppercase tracking-[0.16em] leading-none text-gold block">
+                    TOP CURADURÍA
+                  </span>
+                  <p class="font-serif text-sm sm:text-lg font-semibold text-offwhite mt-1 leading-tight truncate">
+                    Rolex AAA &amp; Poedagar
+                  </p>
+                </div>
+                <a
+                  href="#catalogo"
+                  aria-label="Ver catálogo"
+                  class="w-8 h-8 sm:w-9 sm:h-9 rounded border border-gold/50 bg-gold/15 text-gold inline-flex items-center justify-center shrink-0 hover:bg-gold hover:text-obsidian transition-colors"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CINTA HORIZONTAL CONTINUA (MARQUEE CENTRADA VERTICALMENTE)
+       ===================================================================== -->
+  <div class="w-full bg-graphite border-b border-gold/25 py-3 overflow-hidden select-none" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="inline-flex items-center">
+        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-offwhite/85 px-5 sm:px-6">
+          ROLEX AAA FONDO NEGRO &amp; POEDAGAR 930
+        </span>
+        <span class="text-gold text-xs leading-none">◆</span>
+        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-gold px-5 sm:px-6">
+          CASIO VINTAGE &amp; G-SHOCK
+        </span>
+        <span class="text-gold text-xs leading-none">◆</span>
+        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-offwhite/85 px-5 sm:px-6">
+          RELOJES DE DAMA &amp; BILLETERAS
+        </span>
+        <span class="text-gold text-xs leading-none">◆</span>
+        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-gold px-5 sm:px-6">
+          STOCK SINCRONIZADO Y GARANTÍA ESCRITA
+        </span>
+        <span class="text-gold text-xs leading-none">◆</span>
+      </div>
+      <div class="inline-flex items-center">
+        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-offwhite/85 px-5 sm:px-6">
+          ROLEX AAA FONDO NEGRO &amp; POEDAGAR 930
+        </span>
+        <span class="text-gold text-xs leading-none">◆</span>
+        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-gold px-5 sm:px-6">
+          CASIO VINTAGE &amp; G-SHOCK
+        </span>
+        <span class="text-gold text-xs leading-none">◆</span>
+        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-offwhite/85 px-5 sm:px-6">
+          RELOJES DE DAMA &amp; BILLETERAS
+        </span>
+        <span class="text-gold text-xs leading-none">◆</span>
+        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-gold px-5 sm:px-6">
+          STOCK SINCRONIZADO Y GARANTÍA ESCRITA
+        </span>
+        <span class="text-gold text-xs leading-none">◆</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. CATÁLOGO INTELIGENTE ("LA BÓVEDA" — DESTACADOS PRIMERO + VER MÁS)
+       ===================================================================== -->
+  <section id="catalogo" class="py-12 sm:py-20 lg:py-26 bg-obsidian scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Encabezado con Estado de Sincronización de Base de Datos -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-white/10">
+        <div>
+          <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-gold block">
+            CATÁLOGO OFICIAL // MAYOR EXCLUSIVIDAD PRIMERO
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-offwhite mt-2 leading-none">
+            La Bóveda
+          </h2>
+        </div>
+
+        <!-- Barra de Estado de Base de Datos + Botón Manual Actualizar Stock -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div
+            id="db-status-pill"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 rounded bg-graphite border border-white/15"
+            title="Estado de conexión con inventario"
+          >
+            <span id="db-status-dot" class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
+            <span id="db-status-text" class="font-mono text-[10px] sm:text-[11px] tracking-wide leading-none text-offwhite/90">
+              Catálogo base (44 SKUs)
+            </span>
+          </div>
+
+          <button
+            type="button"
+            id="btn-sync-stock"
+            onclick="sincronizarInventario(true)"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 sm:px-4 rounded bg-graphite border border-gold/45 text-gold hover:bg-gold hover:text-obsidian font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] leading-none transition-colors"
+          >
+            <svg id="icon-sync-spin" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Actualizar stock</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Buscador Instantáneo por Modelo o SKU + Contador de Piezas -->
+      <div class="mt-5 sm:mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-xl">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-steel">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <input
+            id="input-buscador"
+            type="text"
+            placeholder="Buscar modelo o SKU (ej. Rolex, Poedagar, Casio, PROD-23)..."
+            aria-label="Buscar producto por nombre o SKU"
+            class="w-full h-11 pl-10 pr-20 rounded-lg bg-graphite border border-white/15 text-offwhite placeholder-steel/55 text-sm focus:outline-none focus:border-gold transition-colors"
+          />
+          <button
+            type="button"
+            id="btn-limpiar-busqueda"
+            onclick="limpiarBusqueda()"
+            class="hidden absolute inset-y-1.5 right-1.5 px-3 rounded bg-obsidian border border-white/15 font-mono text-[10px] uppercase tracking-wider leading-none text-steel hover:text-gold hover:border-gold transition-colors items-center justify-center"
+          >
+            Limpiar
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-2.5">
+          <div class="inline-flex items-center justify-center h-11 px-3.5 rounded-lg bg-graphite border border-white/10">
+            <span id="contador-piezas" class="font-mono text-[11px] uppercase tracking-[0.14em] leading-none text-gold tabular-nums">
+              MOSTRANDO 4 DE 44
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Filtros Táctiles Deslizables Horizontalmente sin Scrollbar Visible -->
+      <div
+        id="filtros-container"
+        class="flex items-center justify-start gap-2 my-4 sm:my-5 overflow-x-auto no-scrollbar pb-1"
+        role="tablist"
+        aria-label="Filtrar catálogo por línea"
+      >
+        <!-- Renderizado dinámico con contadores exactos -->
+      </div>
+
+      <!-- Nota informativa de ordenamiento y disponibilidad -->
+      <div class="mb-5 sm:mb-6 px-3.5 py-2.5 rounded-lg bg-graphite/60 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-steel">
+        <span class="font-mono text-[10px] sm:text-[11px]">
+          <strong class="text-gold">Orden curado:</strong> Piezas exclusivas de mayor valor primero; sin stock al final.
+        </span>
+        <span id="resumen-disponibles" class="font-mono text-[10px] sm:text-[11px] text-emerald-400 shrink-0 tabular-nums">
+          42 disponibles • 2 sin stock
+        </span>
+      </div>
+
+      <!-- REEMPLAZAR IMAGEN AQUÍ: Cada producto busca su fotografía en img/PROD-01.jpg ... img/PROD-44.jpg.
+           Si la foto aún no existe en la carpeta img/, se renderiza automáticamente un diseño horológico SVG
+           específico según el tipo de pieza (Reloj clásico/ejecutivo, Vintage digital, G-Shock o Billetera). -->
+      <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <!-- Renderizado dinámico seguro desde JavaScript -->
+      </div>
+
+      <!-- Botón Destacado de Despliegue Progresivo ("Ver catálogo completo (+X piezas más)") -->
+      <div id="contenedor-toggle-catalogo" class="mt-8 sm:mt-10 flex flex-col items-center justify-center">
+        <button
+          type="button"
+          id="btn-toggle-catalogo"
+          onclick="alternarDespliegueCatalogo()"
+          class="w-full sm:w-auto min-h-[50px] px-7 py-3.5 rounded-xl bg-graphite border border-gold/65 hover:bg-gold hover:text-obsidian text-gold font-mono text-xs font-semibold uppercase tracking-[0.14em] leading-none inline-flex items-center justify-center gap-3 shadow-lg transition-all"
+        >
+          <span id="texto-toggle-catalogo">Ver catálogo completo (+40 piezas más)</span>
+          <svg id="icono-toggle-catalogo" class="w-4 h-4 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Estado vacío si la búsqueda no coincide con ninguna pieza -->
+      <div id="estado-sin-resultados" class="hidden py-14 px-4 text-center rounded-xl bg-graphite border border-white/10">
+        <p class="font-serif text-2xl sm:text-3xl font-semibold text-offwhite">Sin coincidencias en La Bóveda</p>
+        <p class="text-sm text-steel max-w-md mx-auto mt-2">
+          No encontramos piezas con ese filtro o término de búsqueda. Probá limpiando el buscador o seleccionando "Todos".
+        </p>
+        <button
+          type="button"
+          onclick="resetearFiltrosYBusqueda()"
+          class="mt-6 min-h-[44px] px-6 rounded btn-gold-arch font-mono text-xs font-semibold uppercase tracking-[0.14em]"
+        >
+          Ver piezas destacadas
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. SECCIÓN EDITORIAL LUMINOSA EN MARFIL ALABASTRO: "TALLER & OFICIO"
+       ===================================================================== -->
+  <section id="servicios" class="py-16 sm:py-20 lg:py-28 bg-ivory text-ink border-y border-black/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-10 border-b border-ink/15">
+        <div>
+          <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-goldMuted font-semibold block">
+            ESTÁNDAR DE TALLER // GARANTÍA Y OFICIO
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-ink mt-2 leading-none">
+            Taller &amp; Oficio
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-ink/75 max-w-lg leading-relaxed">
+          Cada reloj que entregamos atraviesa una verificación técnica previa de marcha y estética, incluye garantía escrita y cuenta con servicio postventa especializado.
+        </p>
+      </div>
+
+      <!-- 3 Columnas Arquitectónicas Numeradas -->
+      <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-ink/15 pt-6 sm:pt-10">
+        
+        <!-- Columna 01 -->
+        <div class="py-7 md:py-4 md:pr-8 lg:pr-10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-2xl font-semibold leading-none text-goldMuted">01.</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] leading-none text-ink/50">CURADURÍA</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-snug mb-3">
+              Curaduría &amp; Control
+            </h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Seleccionamos modelos Rolex AAA, Poedagar, Casio Vintage, G-Shock y accesorios bajo estrictos criterios de terminación, funcionamiento de módulos y presentación.
+            </p>
+          </div>
+          <div class="mt-7 pt-4 border-t border-ink/10 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider leading-none text-ink/80">
+            <span class="w-1.5 h-1.5 rounded-full bg-goldMuted shrink-0"></span>
+            <span>Verificación previa a entrega</span>
+          </div>
+        </div>
+
+        <!-- Columna 02 -->
+        <div class="py-7 md:py-4 md:px-8 lg:px-10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-2xl font-semibold leading-none text-goldMuted">02.</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] leading-none text-ink/50">SERVICIO TÉCNICO</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-snug mb-3">
+              Mantenimiento Relojero
+            </h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Cambio de pilas de óxido de plata, ajuste milimétrico de eslabones metálicos, renovación de mallas de acero o cuero y puesta a punto general.
+            </p>
+          </div>
+          <div class="mt-7 pt-4 border-t border-ink/10 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider leading-none text-ink/80">
+            <span class="w-1.5 h-1.5 rounded-full bg-goldMuted shrink-0"></span>
+            <span>Instrumental de precisión</span>
+          </div>
+        </div>
+
+        <!-- Columna 03 -->
+        <div class="py-7 md:py-4 md:pl-8 lg:pl-10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-2xl font-semibold leading-none text-goldMuted">03.</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] leading-none text-ink/50">ACCESORIOS</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-snug mb-3">
+              Marroquinería &amp; Regalos
+            </h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Billeteras temáticas y clásicas diseñadas para complementar tu estilo diario o resolver un obsequio con carácter y presentación cuidada.
+            </p>
+          </div>
+          <div class="mt-7 pt-4 border-t border-ink/10 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider leading-none text-ink/80">
+            <span class="w-1.5 h-1.5 rounded-full bg-goldMuted shrink-0"></span>
+            <span>Listo para regalar</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. CONTACTO Y CONCIERGE DIRECTO POR WHATSAPP
+       ===================================================================== -->
+  <section id="contacto" class="py-16 sm:py-20 lg:py-28 bg-graphite/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-2xl mb-10 sm:mb-14">
+        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-gold block">
+          ATENCIÓN PERSONALIZADA
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-offwhite mt-2 leading-none">
+          Contacto &amp; Concierge
+        </h2>
+        <p class="text-steel text-sm sm:text-base mt-3.5 font-light">
+          Consultá disponibilidad inmediata, pedí fotos o videos reales del modelo en muñeca, o coordiná tu retiro o envío a través de nuestros canales oficiales.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        
+        <!-- EDITAR DATOS DE CONTACTO AQUÍ: Se sincronizan automáticamente desde CONFIG_CONTACTO -->
+        <div class="lg:col-span-5 space-y-3.5 sm:space-y-4">
+          
+          <!-- Canal WhatsApp -->
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-whatsapp-link
+            class="flex items-center gap-4 p-4 sm:p-5 rounded-xl bg-obsidian border border-white/10 hover:border-gold transition-all group"
+          >
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-gold/10 border border-gold/30 inline-flex items-center justify-center text-gold shrink-0 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] leading-none text-gold block">WHATSAPP DIRECTO</span>
+              <p data-contact-whatsapp-text class="font-mono text-sm sm:text-base font-medium text-offwhite mt-1.5 truncate">+54 9 11 0000-0000</p>
+              <span class="text-xs text-steel">Consultas inmediatas y videos reales</span>
+            </div>
+          </a>
+
+          <!-- Canal Instagram -->
+          <a
+            href="https://instagram.com/chacal.relojes"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-contact-instagram-link
+            class="flex items-center gap-4 p-4 sm:p-5 rounded-xl bg-obsidian border border-white/10 hover:border-gold transition-all group"
+          >
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-gold/10 border border-gold/30 inline-flex items-center justify-center text-gold shrink-0 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] leading-none text-gold block">INSTAGRAM OFICIAL</span>
+              <p data-contact-instagram-text class="font-mono text-sm sm:text-base font-medium text-offwhite mt-1.5 truncate">@chacal.relojes</p>
+              <span class="text-xs text-steel">Ingresos semanales y comunidad</span>
+            </div>
+          </a>
+
+          <!-- Canal Email -->
+          <a
+            href="mailto:contacto@chacalrelojes.com"
+            data-contact-email-link
+            class="flex items-center gap-4 p-4 sm:p-5 rounded-xl bg-obsidian border border-white/10 hover:border-gold transition-all group"
+          >
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-gold/10 border border-gold/30 inline-flex items-center justify-center text-gold shrink-0 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] leading-none text-gold block">CORREO ELECTRÓNICO</span>
+              <p data-contact-email-text class="font-mono text-sm sm:text-base font-medium text-offwhite mt-1.5 truncate">contacto@chacalrelojes.com</p>
+              <span class="text-xs text-steel">Atención comercial y pedidos especiales</span>
+            </div>
+          </a>
+
+          <!-- Ubicación -->
+          <div class="flex items-center gap-4 p-4 sm:p-5 rounded-xl bg-obsidian border border-white/10">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-gold/10 border border-gold/30 inline-flex items-center justify-center text-gold shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] leading-none text-gold block">UBICACIÓN &amp; ENTREGAS</span>
+              <p data-contact-ubicacion-text class="text-sm sm:text-base font-medium text-offwhite mt-1.5">Buenos Aires, Argentina</p>
+              <span class="text-xs text-steel">Punto de encuentro / Retiro y envíos</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Formulario Directo a WhatsApp -->
+        <div class="lg:col-span-7">
+          <form id="form-contacto" class="p-5 sm:p-9 rounded-xl bg-obsidian border border-white/15 space-y-5 sm:space-y-6">
+            <div class="border-b border-white/10 pb-4">
+              <span class="font-mono text-[10px] uppercase tracking-[0.22em] leading-none text-gold block">MENSAJE RÁPIDO</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-offwhite mt-1.5">
+                Iniciá una consulta directa
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <div>
+                <label for="input-nombre" class="block font-mono text-[11px] uppercase tracking-[0.16em] leading-none text-offwhite/80 mb-2">
+                  Tu Nombre *
+                </label>
+                <input
+                  id="input-nombre"
+                  type="text"
+                  required
+                  placeholder="Ej. Lucas Fernández"
+                  class="w-full h-12 px-4 rounded bg-graphite border border-white/15 text-offwhite placeholder-steel/50 text-sm focus:outline-none focus:border-gold transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="input-interes" class="block font-mono text-[11px] uppercase tracking-[0.16em] leading-none text-offwhite/80 mb-2">
+                  Línea de Interés
+                </label>
+                <select
+                  id="input-interes"
+                  class="w-full h-12 px-4 rounded bg-graphite border border-white/15 text-offwhite text-sm focus:outline-none focus:border-gold transition-colors"
+                >
+                  <option value="Poedagar & Rolex">Poedagar &amp; Rolex</option>
+                  <option value="Casio Vintage">Casio Vintage</option>
+                  <option value="Línea G-Shock">Línea G-Shock</option>
+                  <option value="Relojes de Dama">Relojes de Dama</option>
+                  <option value="Billeteras">Billeteras</option>
+                  <option value="Servicio Técnico / Mantenimiento">Servicio Técnico / Mantenimiento</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-mensaje" class="block font-mono text-[11px] uppercase tracking-[0.16em] leading-none text-offwhite/80 mb-2">
+                Detalle de tu consulta *
+              </label>
+              <textarea
+                id="input-mensaje"
+                rows="4"
+                required
+                placeholder="Indicá el SKU, modelo o consulta que necesitás..."
+                class="w-full p-4 rounded bg-graphite border border-white/15 text-offwhite placeholder-steel/50 text-sm focus:outline-none focus:border-gold transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full min-h-[48px] py-3.5 px-6 rounded btn-gold-arch font-mono text-xs font-semibold uppercase tracking-[0.15em] gap-2.5"
+            >
+              <span>Enviar Consulta por WhatsApp</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. PIE DE PÁGINA (FOOTER)
+       ===================================================================== -->
+  <footer class="bg-obsidian border-t border-white/10 py-9 sm:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <span class="font-serif text-lg font-bold tracking-[0.14em] text-offwhite">
+          CHACAL<span class="text-gold">.</span>RELOJES
+        </span>
+        <p class="font-mono text-[11px] text-steel mt-1">
+          Alta Relojería &amp; Accesorios Curados • &copy; 2026 Todos los derechos reservados
+        </p>
+      </div>
+      <nav class="flex flex-wrap items-center justify-center gap-5 sm:gap-6 font-mono text-[11px] uppercase tracking-wider leading-none text-steel">
+        <a href="#inicio" class="hover:text-gold transition-colors">Inicio</a>
+        <a href="#catalogo" class="hover:text-gold transition-colors">La Bóveda</a>
+        <a href="#servicios" class="hover:text-gold transition-colors">Taller</a>
+        <a href="#contacto" class="hover:text-gold transition-colors">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       8. MODAL DE VISTA RÁPIDA / FICHA TÉCNICA COMPLETA
+       ===================================================================== -->
+  <div
+    id="modal-producto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-titulo"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm overflow-y-auto"
+  >
+    <div class="relative w-full max-w-2xl rounded-xl bg-graphite border border-gold/45 shadow-2xl overflow-hidden my-auto">
+      
+      <!-- Botón Cerrar Táctil -->
+      <button
+        type="button"
+        onclick="cerrarModalProducto()"
+        aria-label="Cerrar ficha técnica"
+        class="absolute top-3 right-3 z-10 w-11 h-11 rounded bg-obsidian/90 border border-white/20 text-offwhite hover:text-gold hover:border-gold inline-flex items-center justify-center transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Imagen del Producto o Fallback SVG -->
+        <div id="modal-media-wrapper" class="aspect-[4/3] md:aspect-square bg-obsidian border-b md:border-b-0 md:border-r border-white/10 relative overflow-hidden">
+          <!-- Renderizado seguro desde JS -->
+        </div>
+
+        <!-- Ficha Técnica -->
+        <div class="p-5 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <span id="modal-ref" class="font-mono text-[10px] tracking-[0.2em] leading-none text-gold">PROD-23</span>
+              <span class="text-white/20 leading-none">•</span>
+              <span id="modal-categoria" class="font-mono text-[10px] uppercase tracking-[0.16em] leading-none text-steel">Reloj</span>
+            </div>
+
+            <h3 id="modal-titulo" class="font-serif text-2xl sm:text-3xl font-semibold text-offwhite leading-tight">
+              Nombre del Modelo
+            </h3>
+
+            <p id="modal-precio" class="font-mono text-xl font-semibold text-gold mt-2 tabular-nums">
+              $60.000
+            </p>
+
+            <!-- Especificaciones interpretadas automáticamente -->
+            <div id="modal-specs-list" class="mt-4 pt-3.5 border-t border-white/10 space-y-2">
+              <!-- Renderizado seguro desde JS -->
+            </div>
+
+            <!-- Badge dinámico de stock en modal -->
+            <div id="modal-stock-indicator" class="mt-4 inline-flex items-center gap-2 text-xs font-mono leading-none">
+              <!-- Renderizado seguro desde JS -->
+            </div>
+          </div>
+
+          <div id="modal-actions-container" class="mt-5 pt-4 border-t border-white/10 space-y-2.5">
+            <!-- Botones dinámicos según disponibilidad -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       9. CARRITO DESLIZABLE Y CIERRE POR WHATSAPP
+       ===================================================================== -->
+  <div
+    id="cart-backdrop"
+    onclick="cerrarCarrito()"
+    class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm transition-opacity"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-graphite border-l border-gold/40 shadow-2xl transform translate-x-full flex flex-col justify-between"
+  >
+    <!-- Encabezado del Carrito -->
+    <div class="px-5 sm:px-6 py-4 sm:py-5 bg-obsidian border-b border-white/10 flex items-center justify-between gap-4">
+      <div>
+        <span class="font-mono text-[10px] uppercase tracking-[0.22em] leading-none text-gold block">
+          CHACAL.RELOJES // SELECCIÓN
+        </span>
+        <h3 id="cart-drawer-title" class="font-serif text-2xl sm:text-3xl font-semibold text-offwhite mt-1 leading-none">
+          Tu Bolsa de Pedido
+        </h3>
+      </div>
+
+      <button
+        type="button"
+        onclick="cerrarCarrito()"
+        aria-label="Cerrar bolsa de pedido"
+        class="w-11 h-11 rounded bg-graphite border border-white/15 text-offwhite hover:text-gold hover:border-gold inline-flex items-center justify-center transition-colors shrink-0"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Lista de Ítems del Carrito (Scrollable) -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-5 sm:px-6 py-4 sm:py-5 space-y-3.5">
+      <!-- Se renderiza dinámicamente mediante JS -->
+    </div>
+
+    <!-- Pie del Carrito: Datos opcionales + Total + Botón Enviar pedido por WhatsApp -->
+    <div id="cart-footer" class="px-5 sm:px-6 py-4 sm:py-5 bg-obsidian border-t border-white/15 space-y-3.5">
+      
+      <!-- Campos opcionales para personalizar el pedido en WhatsApp -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="cart-cliente-nombre" class="block font-mono text-[10px] uppercase tracking-[0.16em] leading-none text-steel mb-1.5">
+            Tu Nombre (Opcional)
+          </label>
+          <input
+            id="cart-cliente-nombre"
+            type="text"
+            placeholder="Ej. Martín"
+            class="w-full h-11 px-3 rounded bg-graphite border border-white/15 text-offwhite placeholder-steel/45 text-xs focus:outline-none focus:border-gold transition-colors"
+          />
+        </div>
+        <div>
+          <label for="cart-modalidad" class="block font-mono text-[10px] uppercase tracking-[0.16em] leading-none text-steel mb-1.5">
+            Modalidad
+          </label>
+          <select
+            id="cart-modalidad"
+            class="w-full h-11 px-3 rounded bg-graphite border border-white/15 text-offwhite text-xs focus:outline-none focus:border-gold transition-colors"
+          >
+            <option value="Punto de encuentro / Retiro">Punto de encuentro / Retiro</option>
+            <option value="Envío">Envío</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Resumen de Total y Vaciar -->
+      <div class="pt-2 border-t border-white/10 flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] leading-none text-steel block">
+            TOTAL ESTIMADO
+          </span>
+          <span id="cart-total-display" class="font-mono text-2xl font-semibold text-gold tabular-nums mt-1 block">
+            $0
+          </span>
+        </div>
+
+        <button
+          type="button"
+          id="btn-vaciar-carrito"
+          onclick="vaciarCarrito()"
+          class="inline-flex items-center justify-center min-h-[40px] px-3 rounded border border-white/15 font-mono text-[10px] uppercase tracking-[0.14em] leading-none text-steel hover:text-red-400 hover:border-red-400/50 transition-colors"
+        >
+          Vaciar Bolsa
+        </button>
+      </div>
+
+      <!-- Botón Principal de Cierre por WhatsApp -->
+      <button
+        type="button"
+        id="btn-enviar-pedido-wsp"
+        onclick="enviarPedidoWhatsApp()"
+        class="w-full min-h-[48px] px-5 rounded btn-gold-arch font-mono text-xs font-semibold uppercase tracking-[0.14em] gap-2.5"
+      >
+        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span>Enviar pedido por WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       10. NOTIFICACIÓN VISUAL FLOTANTE (TOAST - SIN ALERTAS NATIVAS)
+       ===================================================================== -->
+  <div
+    id="toast-notificacion"
+    class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 hidden items-center gap-3 px-4 py-3.5 rounded-lg bg-graphite border border-gold text-offwhite font-mono text-xs shadow-2xl sm:max-w-sm"
+  >
+    <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
+    <span id="toast-texto" class="leading-snug">Acción completada</span>
+  </div>
+
+  <!-- =====================================================================
+       11. JAVASCRIPT: BASE DE DATOS SEGURA, ORDEN POR PRECIO Y CARRITO
+       ===================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * 1. CONFIGURACIÓN CENTRALIZADA DE DATOS DE CONTACTO
+     * Editá estos valores una sola vez y toda la web (incluido el carrito)
+     * se actualizará automáticamente.
+     * =====================================================================
+     */
+    const CONFIG_CONTACTO = {
+      nombreMarca: 'Chacal.Relojes',
+      whatsapp: '5491100000000', // Número con código de país, sin '+' ni espacios
+      whatsappDisplay: '+54 9 11 0000-0000',
+      instagram: '@chacal.relojes',
+      instagramUrl: 'https://instagram.com/chacal.relojes',
+      email: 'contacto@chacalrelojes.com',
+      ubicacion: 'Buenos Aires, Argentina'
+    };
+
+    /**
+     * =====================================================================
+     * 2. CONFIGURACIÓN SEGURA DE BASE DE DATOS EN VIVO (SOLO LECTURA)
+     *
+     * CÓMO ACTIVAR LA SINCRONIZACIÓN EN VIVO CON GOOGLE SHEETS:
+     * 1. En tu hoja "Base de datos Chacal.Relojes" -> Extensiones -> Apps Script,
+     *    creá una función `doGet()` que lea SOLO las columnas públicas
+     *    (SKU, Nombre, Categoría, Stock Actual, Precio Venta) de la pestaña
+     *    "Productos" y devuelva JSON:
+     *    [{ "sku": "PROD-01", "nombre": "...", "categoria": "Reloj", "stock": 1, "precio": 35000 }, ...]
+     * 2. Implementá como Aplicación Web (Acceso: Cualquier usuario) y pegá la URL
+     *    HTTPS resultante en `ENDPOINT_URL` debajo.
+     *
+     * SEGURIDAD:
+     * - Nunca expone el ID del Spreadsheet ni pestañas privadas (Ventas, Clientes,
+     *   Proveedores, Costo o Margen).
+     * - Todo texto externo se sanitiza con `escapeHTML` antes de entrar al DOM.
+     * =====================================================================
+     */
+    const CONFIG_DB = {
+      ENDPOINT_URL: 'https://script.google.com/macros/s/AKfycbxBqwca9oBRyHNjQ6KHPZrybG7H7gtorc8Qg8h_CdsNrB7zbP_wKUeyTaUdH1zsWaNP9A/exec', // Pegá aquí tu URL https://script.google.com/macros/s/.../exec
+      TIEMPO_CACHE_MS: 60000, // Actualización silenciosa de stock cada 60 segundos
+      REQUEST_TIMEOUT_MS: 8000 // Tiempo máximo de espera de red (8s)
+    };
+
+    /**
+     * =====================================================================
+     * 3. CATÁLOGO BASE OFICIAL (44 PRODUCTOS EXACTOS — PESTAÑA "PRODUCTOS")
+     * Solo contiene campos públicos: sku, nombre, categoria, stock, precio.
+     * Para agregar fotos reales, guardalas en la carpeta `img/` con el nombre
+     * exacto del SKU en mayúsculas (ej: img/PROD-23.jpg ... img/PROD-44.jpg).
+     * =====================================================================
+     */
+    const CATALOGO_BASE = [
+      { sku: 'PROD-01', nombre: 'Casio Vintage f/rosa', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-02', nombre: 'Casio Vintage (8k)', categoria: 'Reloj', stock: 1, precio: 25000 },
+      { sku: 'PROD-03', nombre: 'Casio Vintage Cuad f/azul', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-04', nombre: 'Casio Vintage Cuad c/negra f/gris', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-05', nombre: 'Gshock Rojo', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-06', nombre: 'Gshock Chapita Frente', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-07', nombre: 'Gshock Metalico', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-08', nombre: 'Gshock Ferrari', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-09', nombre: 'Casio dw-240', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-10', nombre: 'Gshock Violeta', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-11', nombre: 'Casio Vintage f/celeste', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-12', nombre: 'Casio Vintage f/rojo', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-13', nombre: 'Casio Vintage doble maquina c/negra', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-14', nombre: 'Casio Vintage doble maquina c/metalica', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-15', nombre: 'Casio Vintage 40mm f/plateado c/dorado', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-16', nombre: 'Casio Vintage c/negra f/celeste', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-17', nombre: 'Casio Vintage c/negra f/verde pasto', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-18', nombre: 'Casio Vintage 40mm c/negra f/negro-cobre', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-19', nombre: 'Casio Vintage Doble maquina octogonal', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-20', nombre: 'Casio 36mm f/negro', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-21', nombre: 'Poedagar 930 c/metal', categoria: 'Reloj', stock: 1, precio: 45000 },
+      { sku: 'PROD-22', nombre: 'Poedagar 930 c/cuero', categoria: 'Reloj', stock: 1, precio: 45000 },
+      { sku: 'PROD-23', nombre: 'Rolex AAA Fondo Negro', categoria: 'Reloj', stock: 2, precio: 60000 },
+      { sku: 'PROD-24', nombre: 'Casio Vintage c/plateada f/plateado', categoria: 'Reloj', stock: 2, precio: 35000 },
+      { sku: 'PROD-25', nombre: 'Casio Vintage Total Black', categoria: 'Reloj', stock: 3, precio: 35000 },
+      { sku: 'PROD-26', nombre: 'Casio Vintage c/plateada f/verde-o', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-27', nombre: 'Casio Vintage c/plateada f/azul', categoria: 'Reloj', stock: 2, precio: 35000 },
+      { sku: 'PROD-28', nombre: 'Casio Vintage Cuadrado f/blanco', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-29', nombre: 'Casio Vintage Cuadrado f/negro', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-30', nombre: 'Billetera River Plate', categoria: 'Billetera', stock: 1, precio: 17000 },
+      { sku: 'PROD-31', nombre: 'Billetera Boca Jrs', categoria: 'Billetera', stock: 1, precio: 17000 },
+      { sku: 'PROD-32', nombre: 'Billetera BMW', categoria: 'Billetera', stock: 1, precio: 17000 },
+      { sku: 'PROD-33', nombre: 'Billetera Rolex', categoria: 'Billetera', stock: 1, precio: 17000 },
+      { sku: 'PROD-34', nombre: 'Casio Vintage 40mm c/negra f/negro', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-35', nombre: 'Casio Vintage 40mm c/negra f/plateado', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-36', nombre: 'Casio Vintage c/oro rosado f/rosado', categoria: 'Reloj', stock: 2, precio: 35000 },
+      { sku: 'PROD-37', nombre: 'Casio Vintage Cuadrado f/azul', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-38', nombre: 'Reloj mujer c/plateada f/blanco', categoria: 'Reloj', stock: 0, precio: 16000 },
+      { sku: 'PROD-39', nombre: 'Reloj mujer cuadrado f/blanco', categoria: 'Reloj', stock: 2, precio: 16000 },
+      { sku: 'PROD-40', nombre: 'Rolex sin marca', categoria: 'Reloj', stock: 1, precio: 15000 },
+      { sku: 'PROD-41', nombre: 'Casio Vintage c/negra f/azul', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-42', nombre: 'Casio Vintage c/negra f/gris', categoria: 'Reloj', stock: 3, precio: 35000 },
+      { sku: 'PROD-43', nombre: 'Casio Vintage c/plateada f/bordo', categoria: 'Reloj', stock: 1, precio: 35000 },
+      { sku: 'PROD-44', nombre: 'Casio 40mm f/plateado c/plateada', categoria: 'Reloj', stock: 0, precio: 35000 }
+    ];
+
+    /* =====================================================================
+       ESTADO EN MEMORIA DE LA APLICACIÓN
+       ===================================================================== */
+    const STORAGE_KEY_CARRITO = 'chacal_relojes_cart_v3';
+    let inventarioActual = [];
+    let mapaProductosPorSku = {};
+    let skusDestacadosTop = new Set(); // Piezas exclusivas destacadas (mayor valor disponible)
+    let carrito = []; // Array de { sku: 'PROD-23', cantidad: 1 }
+    let filtroActivo = 'Todos';
+    let terminoBusqueda = '';
+    let catalogoExpandido = false; // Controla el despliegue progresivo ("Ver catálogo completo (+X piezas más)")
+
+    /* =====================================================================
+       UTILIDADES DE SEGURIDAD Y FORMATEO
+       ===================================================================== */
+
+    /**
+     * Sanitiza cadenas de texto contra inyección XSS antes de insertar en el DOM.
+     */
+    function escapeHTML(valor) {
+      if (valor === null || valor === undefined) return '';
+      return String(valor)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Valida que el SKU contenga únicamente caracteres alfanuméricos y guiones seguros.
+     */
+    function sanitizarSku(rawSku) {
+      const limpio = String(rawSku || '').trim().toUpperCase().replace(/[^A-Z0-9\-_]/g, '');
+      return limpio || 'SKU-GEN';
+    }
+
+    /**
+     * Valida y normaliza un objeto producto recibido desde el catálogo base o API externa.
+     * Descarta cualquier propiedad extra o sensible que pudiera venir en el payload.
+     */
+    function normalizarProductoPublico(rawItem, indiceOriginal = 0) {
+      if (!rawItem || typeof rawItem !== 'object') return null;
+      const sku = sanitizarSku(rawItem.sku);
+      const nombre = String(rawItem.nombre || '').trim().slice(0, 120);
+      if (!sku || !nombre) return null;
+
+      const categoriaRaw = String(rawItem.categoria || 'Reloj').trim().slice(0, 40);
+      const stockParsed = parseInt(rawItem.stock, 10);
+      const stock = Number.isFinite(stockParsed) && stockParsed > 0 ? stockParsed : 0;
+
+      const precioParsed = Number(rawItem.precio);
+      const precio = Number.isFinite(precioParsed) && precioParsed >= 0 ? Math.round(precioParsed) : 0;
+
+      return {
+        sku,
+        nombre,
+        categoria: categoriaRaw || 'Reloj',
+        stock,
+        precio,
+        imagen: `img/${sku}.jpg`,
+        ordenOriginal: indiceOriginal
+      };
+    }
+
+    /**
+     * Verifica que el endpoint configurado utilice protocolo HTTPS seguro.
+     */
+    function esUrlEndpointSegura(url) {
+      if (!url || typeof url !== 'string') return false;
+      const trimmed = url.trim();
+      if (!trimmed) return false;
+      try {
+        const parsed = new URL(trimmed);
+        return parsed.protocol === 'https:';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /**
+     * Formatea un importe numérico en pesos argentinos con punto de miles (ej: $60.000).
+     */
+    function formatearPesos(valor) {
+      const num = Number.isFinite(Number(valor)) ? Number(valor) : 0;
+      return '$' + num.toLocaleString('es-AR');
+    }
+
+    /**
+     * Devuelve el límite inicial de tarjetas visibles según el viewport:
+     * - 4 productos en móvil (< 640px)
+     * - 6 productos en escritorio (>= 640px)
+     */
+    function obtenerLimiteInicialPorViewport() {
+      return window.innerWidth < 640 ? 4 : 6;
+    }
+
+    /* =====================================================================
+       CLASIFICACIÓN DE LÍNEAS, ESPECIFICACIONES Y FALLBACKS SVG DIFERENCIADOS
+       ===================================================================== */
+
+    /**
+     * Determina a qué categoría de filtro pertenece cada producto real.
+     */
+    function obtenerLineaProducto(prod) {
+      const nom = prod.nombre.toLowerCase();
+      const cat = prod.categoria.toLowerCase();
+
+      if (cat.includes('billetera') || nom.includes('billetera')) {
+        return 'Billeteras';
+      }
+      if (nom.includes('mujer')) {
+        return 'Dama';
+      }
+      if (nom.includes('gshock') || nom.includes('g-shock')) {
+        return 'G-Shock';
+      }
+      if (nom.includes('poedagar') || nom.includes('rolex')) {
+        return 'Poedagar & Rolex';
+      }
+      return 'Casio Vintage';
+    }
+
+    /**
+     * Interpreta la nomenclatura real de la base de datos (c/negra, f/azul, 40mm, etc.)
+     * para generar detalles técnicos legibles sin inventar especificaciones.
+     */
+    function interpretarEspecificaciones(prod) {
+      const nom = prod.nombre;
+      const low = nom.toLowerCase();
+      const detalles = [];
+
+      if (prod.categoria.toLowerCase() === 'billetera') {
+        detalles.push({ etiqueta: 'Categoría', valor: 'Marroquinería & Accesorios' });
+        const motivo = nom.replace(/billetera/i, '').trim();
+        if (motivo) detalles.push({ etiqueta: 'Edición / Diseño', valor: motivo });
+        detalles.push({ etiqueta: 'Formato', valor: 'Billetera plegable de uso diario' });
+        return {
+          resumenCorto: `Edición ${motivo || 'Clásica'} • Terminación cuidada`,
+          filas: detalles
+        };
+      }
+
+      if (low.includes('doble maquina')) {
+        detalles.push({ etiqueta: 'Módulo', valor: 'Doble máquina (Analógico + Digital)' });
+      } else if (low.includes('gshock')) {
+        detalles.push({ etiqueta: 'Línea', valor: 'Deportiva de alta resistencia G-Shock' });
+      } else if (low.includes('poedagar')) {
+        detalles.push({ etiqueta: 'Línea', valor: 'Clásico ejecutivo Poedagar 930' });
+      } else if (low.includes('rolex')) {
+        detalles.push({ etiqueta: 'Línea', valor: 'Estética clásica de vestir' });
+      } else {
+        detalles.push({ etiqueta: 'Línea', valor: 'Relojería clásica / retro' });
+      }
+
+      const rasgosCaja = [];
+      if (low.includes('40mm')) rasgosCaja.push('40mm');
+      if (low.includes('36mm')) rasgosCaja.push('36mm');
+      if (low.includes('cuad')) rasgosCaja.push('Caja cuadrada');
+      if (low.includes('octogonal')) rasgosCaja.push('Bisel octogonal');
+
+      if (low.includes('c/negra')) rasgosCaja.push('Caja/Malla negra');
+      else if (low.includes('c/plateada') || low.includes('c/metal')) rasgosCaja.push('Caja/Malla plateada');
+      else if (low.includes('c/dorado')) rasgosCaja.push('Acabado dorado');
+      else if (low.includes('c/oro rosado')) rasgosCaja.push('Acabado oro rosado');
+      else if (low.includes('c/cuero')) rasgosCaja.push('Correa de cuero');
+      else if (low.includes('total black')) rasgosCaja.push('Acabado Total Black');
+
+      if (rasgosCaja.length > 0) {
+        detalles.push({ etiqueta: 'Caja & Malla', valor: rasgosCaja.join(' • ') });
+      }
+
+      const matchFondo = low.match(/f\/([a-záéíóúñ\- ]+)/i);
+      if (matchFondo && matchFondo[1]) {
+        const colorFondo = matchFondo[1].trim();
+        const capitalizado = colorFondo.charAt(0).toUpperCase() + colorFondo.slice(1);
+        detalles.push({ etiqueta: 'Esfera / Fondo', valor: capitalizado });
+      } else if (low.includes('fondo negro') || low.includes('total black')) {
+        detalles.push({ etiqueta: 'Esfera / Fondo', valor: 'Negro' });
+      }
+
+      const resumenCorto = detalles
+        .slice(0, 2)
+        .map((d) => d.valor)
+        .join(' • ');
+
+      return {
+        resumenCorto: resumenCorto || 'Pieza curada con garantía escrita',
+        filas: detalles
+      };
+    }
+
+    /**
+     * Genera un fallback SVG elegante y diferenciado según el tipo de pieza:
+     * 1. Billetera (marroquinería plegable con broche)
+     * 2. G-Shock (bisel robusto táctico antigolpes)
+     * 3. Vintage digital (caja octogonal retro con pantalla LCD)
+     * 4. Reloj clásico / ejecutivo (Poedagar, Rolex, Dama)
+     */
+    function crearHtmlFallbackProducto(prod, esModal = false) {
+      const linea = obtenerLineaProducto(prod);
+      const skuEsc = escapeHTML(prod.sku);
+      const nomEsc = escapeHTML(prod.nombre);
+      const sizeIcon = esModal ? 'w-24 h-24 sm:w-28 sm:h-28' : 'w-16 h-16 sm:w-20 sm:h-20';
+
+      let iconoSvg = '';
+
+      if (linea === 'Billeteras') {
+        // SVG Billetera / Marroquinería
+        iconoSvg = `
+          <svg class="${sizeIcon} text-gold/80" viewBox="0 0 96 96" fill="none">
+            <rect x="14" y="24" width="68" height="48" rx="8" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M14 34H82" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 4"/>
+            <path d="M14 62H82" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 4"/>
+            <rect x="60" y="41" width="22" height="14" rx="4" fill="#08080A" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="67" cy="48" r="2.2" fill="currentColor"/>
+          </svg>
+        `;
+      } else if (linea === 'G-Shock') {
+        // SVG G-Shock (Bisel robusto táctico con protecciones)
+        iconoSvg = `
+          <svg class="${sizeIcon} text-gold/80" viewBox="0 0 96 96" fill="none">
+            <rect x="33" y="6" width="30" height="13" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+            <rect x="33" y="77" width="30" height="13" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+            <polygon points="34,19 62,19 77,34 77,62 62,77 34,77 19,62 19,34" stroke="currentColor" stroke-width="1.9"/>
+            <circle cx="48" cy="48" r="20" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="48" cy="48" r="2.4" fill="currentColor"/>
+            <path d="M48 33V48L59 54" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="15" y1="36" x2="19" y2="36" stroke="currentColor" stroke-width="2"/>
+            <line x1="15" y1="60" x2="19" y2="60" stroke="currentColor" stroke-width="2"/>
+            <line x1="77" y1="36" x2="81" y2="36" stroke="currentColor" stroke-width="2"/>
+            <line x1="77" y1="60" x2="81" y2="60" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        `;
+      } else if (linea === 'Casio Vintage') {
+        // SVG Casio Vintage (Caja octogonal retro con pantalla LCD)
+        iconoSvg = `
+          <svg class="${sizeIcon} text-gold/80" viewBox="0 0 96 96" fill="none">
+            <path d="M35 8H61L64 21H32L35 8Z" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M32 75H64L61 88H35L32 75Z" stroke="currentColor" stroke-width="1.3"/>
+            <polygon points="32,21 64,21 73,30 73,66 64,75 32,75 23,66 23,30" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="30" y="32" width="36" height="24" rx="2.5" stroke="currentColor" stroke-width="1.2"/>
+            <text x="48" y="48" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle" letter-spacing="1">10:58</text>
+            <line x1="33" y1="64" x2="63" y2="64" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+          </svg>
+        `;
+      } else {
+        // SVG Reloj Clásico / Ejecutivo (Poedagar, Rolex, Dama)
+        iconoSvg = `
+          <svg class="${sizeIcon} text-gold/80" viewBox="0 0 96 96" fill="none">
+            <rect x="35" y="6" width="26" height="14" rx="2" stroke="currentColor" stroke-width="1.3"/>
+            <rect x="35" y="76" width="26" height="14" rx="2" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="48" cy="48" r="29" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="48" cy="48" r="23.5" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4"/>
+            <line x1="48" y1="22" x2="48" y2="26" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="48" y1="70" x2="48" y2="74" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="22" y1="48" x2="26" y2="48" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="70" y1="48" x2="74" y2="48" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="48" cy="48" r="2.2" fill="currentColor"/>
+            <path d="M48 31V48L60 55" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center p-4 sm:p-5 text-center bg-gradient-to-br from-graphiteLight via-obsidian to-graphite select-none">
+          ${iconoSvg}
+          <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-gold mt-2.5">${skuEsc}</span>
+          <span class="font-serif text-sm sm:text-base text-offwhite/85 line-clamp-1 mt-1 max-w-[205px]">${nomEsc}</span>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       1. BARRA SUPERIOR FIJA DE PROGRESO DE SCROLL (3PX, 0% -> 100%)
+       ===================================================================== */
+    let scrollTicking = false;
+
+    function actualizarBarraProgresoScroll() {
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const percentDisplay = document.getElementById('scroll-percent-display');
+
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const porcentaje = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+      if (progressBar) {
+        progressBar.style.width = `${porcentaje.toFixed(2)}%`;
+      }
+
+      if (percentDisplay) {
+        const entero = Math.round(porcentaje).toString().padStart(2, '0');
+        percentDisplay.textContent = `${entero}%`;
+      }
+
+      scrollTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(actualizarBarraProgresoScroll);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+
+    let ultimoAnchoViewport = window.innerWidth;
+    window.addEventListener('resize', () => {
+      actualizarBarraProgresoScroll();
+      const cruzoBreakpoint =
+        (ultimoAnchoViewport < 640 && window.innerWidth >= 640) ||
+        (ultimoAnchoViewport >= 640 && window.innerWidth < 640);
+      ultimoAnchoViewport = window.innerWidth;
+      if (cruzoBreakpoint && !catalogoExpandido) {
+        renderizarCatalogo();
+      }
+    }, { passive: true });
+
+    /* =====================================================================
+       SINCRONIZACIÓN DE DATOS DE CONTACTO
+       ===================================================================== */
+    function aplicarDatosContacto() {
+      try {
+        const mensajeBase = encodeURIComponent(`Hola ${CONFIG_CONTACTO.nombreMarca}, quisiera hacer una consulta.`);
+        document.querySelectorAll('[data-whatsapp-link]').forEach((el) => {
+          el.href = `https://wa.me/${CONFIG_CONTACTO.whatsapp}?text=${mensajeBase}`;
+        });
+
+        document.querySelectorAll('[data-contact-whatsapp-text]').forEach((el) => {
+          el.textContent = CONFIG_CONTACTO.whatsappDisplay;
+        });
+
+        document.querySelectorAll('[data-contact-instagram-link]').forEach((el) => {
+          el.href = CONFIG_CONTACTO.instagramUrl;
+        });
+        document.querySelectorAll('[data-contact-instagram-text]').forEach((el) => {
+          el.textContent = CONFIG_CONTACTO.instagram;
+        });
+
+        document.querySelectorAll('[data-contact-email-link]').forEach((el) => {
+          el.href = `mailto:${CONFIG_CONTACTO.email}`;
+        });
+        document.querySelectorAll('[data-contact-email-text]').forEach((el) => {
+          el.textContent = CONFIG_CONTACTO.email;
+        });
+
+        document.querySelectorAll('[data-contact-ubicacion-text]').forEach((el) => {
+          el.textContent = CONFIG_CONTACTO.ubicacion;
+        });
+      } catch (err) {
+        console.error('Error al aplicar datos de contacto:', err);
+      }
+    }
+
+    /* =====================================================================
+       NOTIFICACIÓN VISUAL TOAST (SIN ALERTAS NATIVAS)
+       ===================================================================== */
+    function mostrarToast(mensaje) {
+      const toast = document.getElementById('toast-notificacion');
+      const texto = document.getElementById('toast-texto');
+      if (!toast || !texto) return;
+
+      texto.textContent = mensaje;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(window.__toastTimeout);
+      window.__toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3400);
+    }
+
+    /* =====================================================================
+       GESTIÓN DE INVENTARIO, ORDEN POR MAYOR PRECIO Y SYNC SEGURA
+       ===================================================================== */
+    function establecerInventario(listaCruda) {
+      const validados = [];
+      const nuevoMapa = {};
+
+      listaCruda.forEach((item, index) => {
+        const normalizado = normalizarProductoPublico(item, index);
+        if (normalizado && !nuevoMapa[normalizado.sku]) {
+          validados.push(normalizado);
+          nuevoMapa[normalizado.sku] = normalizado;
+        }
+      });
+
+      // Ordenar siempre:
+      // 1. Productos con stock disponible (stock > 0) primero; agotados (stock === 0) al final.
+      // 2. Dentro de cada grupo, de MAYOR PRECIO A MENOR PRECIO (b.precio - a.precio).
+      // 3. Empates de precio conservan su orden original (PROD-23 $60.000, PROD-21 $45.000, PROD-22 $45.000).
+      validados.sort((a, b) => {
+        const dispA = a.stock > 0 ? 1 : 0;
+        const dispB = b.stock > 0 ? 1 : 0;
+        if (dispB !== dispA) return dispB - dispA;
+        if (b.precio !== a.precio) return b.precio - a.precio;
+        return a.ordenOriginal - b.ordenOriginal;
+      });
+
+      inventarioActual = validados;
+      mapaProductosPorSku = nuevoMapa;
+
+      // Identificar los top 3 productos disponibles más caros para mostrar la insignia dorada '★ DESTACADO'
+      const top3 = validados.filter((p) => p.stock > 0).slice(0, 3);
+      skusDestacadosTop = new Set(top3.map((p) => p.sku));
+
+      validarCarritoContraStock();
+      renderizarFiltros();
+      renderizarCatalogo();
+      renderizarCarrito();
+    }
+
+    function actualizarIndicadorEstadoDB(modo, texto) {
+      const dot = document.getElementById('db-status-dot');
+      const label = document.getElementById('db-status-text');
+      if (!dot || !label) return;
+
+      dot.className = 'w-2 h-2 rounded-full shrink-0';
+      if (modo === 'live') {
+        dot.classList.add('bg-emerald-400', 'animate-pulse');
+      } else if (modo === 'syncing') {
+        dot.classList.add('bg-amber-400', 'animate-ping');
+      } else if (modo === 'offline') {
+        dot.classList.add('bg-rose-400');
+      } else {
+        dot.classList.add('bg-gold');
+      }
+
+      label.textContent = texto;
+    }
+
+    /**
+     * Consulta de solo lectura al endpoint configurado en `CONFIG_DB.ENDPOINT_URL`.
+     * Sanitiza y valida estrictamente la respuesta JSON antes de actualizar el estado.
+     */
+    async function sincronizarInventario(esManual = false) {
+      const iconSpin = document.getElementById('icon-sync-spin');
+      if (iconSpin) iconSpin.classList.add('animate-spin');
+
+      const endpoint = (CONFIG_DB.ENDPOINT_URL || '').trim();
+
+      if (!endpoint) {
+        setTimeout(() => {
+          if (iconSpin) iconSpin.classList.remove('animate-spin');
+          actualizarIndicadorEstadoDB('base', `Catálogo base (${inventarioActual.length} SKUs)`);
+          if (esManual) {
+            mostrarToast('Stock verificado con el catálogo base (44 piezas).');
+          }
+        }, 300);
+        return;
+      }
+
+      if (!esUrlEndpointSegura(endpoint)) {
+        if (iconSpin) iconSpin.classList.remove('animate-spin');
+        actualizarIndicadorEstadoDB('offline', 'URL de endpoint inválida (requiere HTTPS)');
+        if (esManual) {
+          mostrarToast('Error de configuración: ENDPOINT_URL debe comenzar con https://');
+        }
+        return;
+      }
+
+      actualizarIndicadorEstadoDB('syncing', 'Sincronizando stock...');
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), CONFIG_DB.REQUEST_TIMEOUT_MS);
+
+      try {
+        const respuesta = await fetch(endpoint, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          cache: 'no-store',
+          signal: controller.signal
+        });
+
+        clearTimeout(timeoutId);
+
+        if (!respuesta.ok) {
+          throw new Error(`HTTP ${respuesta.status}`);
+        }
+
+        const data = await respuesta.json();
+        const listaRemota = Array.isArray(data) ? data : (Array.isArray(data.productos) ? data.productos : null);
+
+        if (!listaRemota || listaRemota.length === 0) {
+          throw new Error('Formato de datos vacío o inválido');
+        }
+
+        establecerInventario(listaRemota);
+
+        const ahora = new Date();
+        const horaStr = ahora.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+        actualizarIndicadorEstadoDB('live', `En vivo • Act. ${horaStr}`);
+
+        if (esManual) {
+          mostrarToast(`Stock sincronizado en vivo (${inventarioActual.length} piezas).`);
+        }
+      } catch (error) {
+        clearTimeout(timeoutId);
+        console.warn('Sincronización en vivo no disponible, manteniendo inventario seguro:', error);
+        actualizarIndicadorEstadoDB('offline', 'Respaldo local activo');
+        if (esManual) {
+          mostrarToast('No se pudo conectar al servidor. Mostrando stock local.');
+        }
+      } finally {
+        if (iconSpin) iconSpin.classList.remove('animate-spin');
+      }
+    }
+
+    /* =====================================================================
+       FILTROS HORIZONTALES TÁCTILES, BUSCADOR Y DESPLIEGUE PROGRESIVO
+       ===================================================================== */
+    const DEFINICION_FILTROS = [
+      'Todos',
+      'Destacados',
+      'Casio Vintage',
+      'G-Shock',
+      'Poedagar & Rolex',
+      'Dama',
+      'Billeteras',
+      'Disponibles'
+    ];
+
+    function contarPorFiltro(nombreFiltro) {
+      if (nombreFiltro === 'Todos') return inventarioActual.length;
+      if (nombreFiltro === 'Destacados') {
+        return inventarioActual.filter((p) => skusDestacadosTop.has(p.sku)).length;
+      }
+      if (nombreFiltro === 'Disponibles') {
+        return inventarioActual.filter((p) => p.stock > 0).length;
+      }
+      return inventarioActual.filter((p) => obtenerLineaProducto(p) === nombreFiltro).length;
+    }
+
+    function renderizarFiltros() {
+      const container = document.getElementById('filtros-container');
+      if (!container) return;
+
+      container.innerHTML = DEFINICION_FILTROS.map((filtro) => {
+        const activo = filtro === filtroActivo;
+        const cantidad = contarPorFiltro(filtro);
+        const clases = activo
+          ? 'bg-gold text-obsidian border-gold font-semibold'
+          : 'bg-graphite text-offwhite/80 border-white/15 hover:border-gold/60 hover:text-gold';
+
+        const badgeClases = activo
+          ? 'bg-obsidian/20 text-obsidian'
+          : 'bg-obsidian text-steel';
+
+        return `
+          <button
+            type="button"
+            onclick="cambiarFiltro('${escapeHTML(filtro)}')"
+            class="shrink-0 inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg font-mono text-xs uppercase tracking-[0.11em] leading-none border transition-all ${clases}"
+          >
+            <span>${escapeHTML(filtro)}</span>
+            <span class="inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[10px] leading-none tabular-nums ${badgeClases}">
+              ${cantidad}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function cambiarFiltro(nuevoFiltro) {
+      filtroActivo = nuevoFiltro;
+      catalogoExpandido = false; // Al cambiar de filtro, vuelve a vista inicial compacta
+      renderizarFiltros();
+      renderizarCatalogo();
+    }
+
+    function seleccionarFiltroDesdeNav(filtro) {
+      cambiarFiltro(filtro);
+    }
+
+    function alternarDespliegueCatalogo() {
+      const estabaExpandido = catalogoExpandido;
+      catalogoExpandido = !catalogoExpandido;
+      renderizarCatalogo();
+
+      // Si el usuario contrae el catálogo, volver suavemente al encabezado de La Bóveda
+      if (estabaExpandido) {
+        const seccionCatalogo = document.getElementById('catalogo');
+        if (seccionCatalogo) {
+          seccionCatalogo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function limpiarBusqueda() {
+      const input = document.getElementById('input-buscador');
+      const btnLimpiar = document.getElementById('btn-limpiar-busqueda');
+      if (input) input.value = '';
+      terminoBusqueda = '';
+      if (btnLimpiar) {
+        btnLimpiar.classList.add('hidden');
+        btnLimpiar.classList.remove('inline-flex');
+      }
+      renderizarCatalogo();
+    }
+
+    function resetearFiltrosYBusqueda() {
+      filtroActivo = 'Todos';
+      catalogoExpandido = false;
+      limpiarBusqueda();
+      renderizarFiltros();
+      renderizarCatalogo();
+    }
+
+    function obtenerProductosFiltrados() {
+      const q = terminoBusqueda.trim().toLowerCase();
+
+      return inventarioActual.filter((prod) => {
+        if (filtroActivo === 'Destacados' && !skusDestacadosTop.has(prod.sku)) {
+          return false;
+        } else if (filtroActivo === 'Disponibles' && prod.stock <= 0) {
+          return false;
+        } else if (
+          filtroActivo !== 'Todos' &&
+          filtroActivo !== 'Destacados' &&
+          filtroActivo !== 'Disponibles' &&
+          obtenerLineaProducto(prod) !== filtroActivo
+        ) {
+          return false;
+        }
+
+        if (q) {
+          const coincideNombre = prod.nombre.toLowerCase().includes(q);
+          const coincideSku = prod.sku.toLowerCase().includes(q);
+          const coincideLinea = obtenerLineaProducto(prod).toLowerCase().includes(q);
+          return coincideNombre || coincideSku || coincideLinea;
+        }
+
+        return true;
+      });
+    }
+
+    /* =====================================================================
+       RENDERIZADO DE TARJETAS DE CATÁLOGO (4 EN MÓVIL / 6 EN DESKTOP + VER MÁS)
+       ===================================================================== */
+    function renderizarCatalogo() {
+      const grid = document.getElementById('grid-productos');
+      const contador = document.getElementById('contador-piezas');
+      const sinResultados = document.getElementById('estado-sin-resultados');
+      const resumenDisponibles = document.getElementById('resumen-disponibles');
+      const contenedorToggle = document.getElementById('contenedor-toggle-catalogo');
+      const textoToggle = document.getElementById('texto-toggle-catalogo');
+      const iconoToggle = document.getElementById('icono-toggle-catalogo');
+
+      if (!grid) return;
+
+      const dispTotal = inventarioActual.filter((p) => p.stock > 0).length;
+      const agotadosTotal = inventarioActual.length - dispTotal;
+      if (resumenDisponibles) {
+        resumenDisponibles.textContent = `${dispTotal} disponibles • ${agotadosTotal} sin stock`;
+      }
+
+      const listaFiltrada = obtenerProductosFiltrados();
+      const hayBusquedaActiva = terminoBusqueda.trim().length > 0;
+      const limiteInicial = obtenerLimiteInicialPorViewport();
+
+      // Mostrar inicialmente SOLO LOS PRIMEROS 4 PRODUCTOS en móvil (y 6 en escritorio),
+      // salvo que haya búsqueda activa o el usuario haya desplegado el catálogo completo.
+      const listaVisible =
+        hayBusquedaActiva || catalogoExpandido
+          ? listaFiltrada
+          : listaFiltrada.slice(0, limiteInicial);
+
+      if (contador) {
+        if (listaFiltrada.length === 0) {
+          contador.textContent = '0 PIEZAS';
+        } else if (listaVisible.length < listaFiltrada.length) {
+          contador.textContent = `MOSTRANDO ${listaVisible.length} DE ${listaFiltrada.length}`;
+        } else {
+          contador.textContent = `${listaFiltrada.length} ${listaFiltrada.length === 1 ? 'PIEZA' : 'PIEZAS'}`;
+        }
+      }
+
+      // Actualizar botón desplegable debajo de la grilla
+      if (contenedorToggle && textoToggle && iconoToggle) {
+        if (hayBusquedaActiva || listaFiltrada.length <= limiteInicial) {
+          contenedorToggle.classList.add('hidden');
+        } else {
+          contenedorToggle.classList.remove('hidden');
+          if (!catalogoExpandido) {
+            const restantes = listaFiltrada.length - listaVisible.length;
+            textoToggle.textContent = `Ver catálogo completo (+${restantes} ${restantes === 1 ? 'pieza más' : 'piezas más'})`;
+            iconoToggle.classList.remove('rotate-180');
+          } else {
+            textoToggle.textContent = 'Mostrar menos (solo destacados)';
+            iconoToggle.classList.add('rotate-180');
+          }
+        }
+      }
+
+      if (listaFiltrada.length === 0) {
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        if (sinResultados) sinResultados.classList.remove('hidden');
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      if (sinResultados) sinResultados.classList.add('hidden');
+
+      grid.innerHTML = listaVisible.map((prod) => {
+        const sinStock = prod.stock <= 0;
+        const ultimaUnidad = prod.stock === 1;
+        const esDestacado = !sinStock && skusDestacadosTop.has(prod.sku);
+        const linea = obtenerLineaProducto(prod);
+        const specs = interpretarEspecificaciones(prod);
+
+        const skuEsc = escapeHTML(prod.sku);
+        const nombreEsc = escapeHTML(prod.nombre);
+        const lineaEsc = escapeHTML(linea);
+        const resumenEsc = escapeHTML(specs.resumenCorto);
+        const imgEsc = escapeHTML(prod.imagen);
+
+        let badgeStockHtml = '';
+        if (sinStock) {
+          badgeStockHtml = `
+            <span class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-[#3B0D14] border border-[#881337] font-mono text-[10px] font-semibold uppercase tracking-wider leading-none text-[#FDA4AF]">
+              NO DISPONIBLE
+            </span>
+          `;
+        } else if (ultimaUnidad) {
+          badgeStockHtml = `
+            <span class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-amber-500/15 border border-amber-400/40 font-mono text-[10px] font-medium leading-none text-amber-300">
+              Última unidad
+            </span>
+          `;
+        } else {
+          badgeStockHtml = `
+            <span class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-400/35 font-mono text-[10px] font-medium leading-none text-emerald-300 tabular-nums">
+              Stock: ${prod.stock} disp.
+            </span>
+          `;
+        }
+
+        const badgeDestacadoHtml = esDestacado
+          ? `
+            <span class="absolute top-2.5 left-2.5 inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded bg-gold text-obsidian font-mono text-[9px] font-bold uppercase tracking-[0.16em] leading-none shadow-md">
+              <span>★</span>
+              <span>DESTACADO</span>
+            </span>
+          `
+          : '';
+
+        const msgReposicion = encodeURIComponent(
+          `Hola ${CONFIG_CONTACTO.nombreMarca}! Vi en la web el modelo "${prod.nombre}" (${prod.sku}) que figura como No disponible. ¿Sabés cuándo vuelve a ingresar?`
+        );
+        const urlReposicion = `https://wa.me/${CONFIG_CONTACTO.whatsapp}?text=${msgReposicion}`;
+
+        const accionHtml = sinStock
+          ? `
+            <div class="flex flex-col items-end gap-1.5">
+              <button
+                type="button"
+                disabled
+                class="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded bg-white/5 border border-white/10 font-mono text-[10px] uppercase tracking-[0.12em] leading-none text-steel/60 cursor-not-allowed"
+              >
+                No disponible
+              </button>
+              <a
+                href="${urlReposicion}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 py-1 font-mono text-[10px] text-gold hover:text-goldBright underline underline-offset-4 leading-none"
+              >
+                <span>Consultar reposición</span>
+              </a>
+            </div>
+          `
+          : `
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="abrirModalProducto('${skuEsc}')"
+                class="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded bg-obsidian border border-white/20 font-mono text-[11px] uppercase tracking-[0.12em] leading-none text-offwhite hover:border-gold hover:text-gold transition-colors"
+              >
+                Ficha
+              </button>
+              <button
+                type="button"
+                onclick="agregarAlCarrito('${skuEsc}')"
+                class="min-h-[44px] px-4 rounded btn-gold-arch font-mono text-[11px] font-semibold uppercase tracking-[0.12em] gap-1"
+              >
+                <span>+ Agregar</span>
+              </button>
+            </div>
+          `;
+
+        return `
+          <article class="vault-card rounded-xl bg-graphite border ${
+            sinStock
+              ? 'border-white/10 is-sold-out opacity-80'
+              : esDestacado
+              ? 'border-gold/45 shadow-[0_12px_32px_-12px_rgba(212,175,55,0.2)]'
+              : 'border-white/10'
+          } overflow-hidden flex flex-col justify-between">
+            <div>
+              <!-- Cabecera técnica con SKU y Estado de Stock -->
+              <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 bg-obsidian/55">
+                <span class="font-mono text-[10px] tracking-[0.18em] leading-none text-steel">${skuEsc}</span>
+                ${badgeStockHtml}
+              </div>
+
+              <!-- Contenedor de Imagen con Fallback SVG Específico por Tipo de Pieza -->
+              <div class="relative aspect-[4/3] overflow-hidden bg-obsidian cursor-pointer group" onclick="abrirModalProducto('${skuEsc}')">
+                <img
+                  src="${imgEsc}"
+                  alt="${nombreEsc}"
+                  loading="lazy"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 ${sinStock ? 'grayscale-[55%]' : 'group-hover:scale-105'}"
+                />
+                <div class="hidden w-full h-full">
+                  ${crearHtmlFallbackProducto(prod, false)}
+                </div>
+
+                ${badgeDestacadoHtml}
+
+                <!-- Etiqueta de línea abajo a la izquierda -->
+                <span class="absolute bottom-2.5 left-2.5 inline-flex items-center justify-center px-2.5 py-1 rounded bg-obsidian/85 backdrop-blur-sm border border-white/15 font-mono text-[9px] uppercase tracking-[0.14em] leading-none text-gold">
+                  ${lineaEsc}
+                </span>
+
+                <!-- Sello central si no hay stock -->
+                ${sinStock ? `
+                  <div class="absolute inset-0 bg-obsidian/45 flex items-center justify-center pointer-events-none">
+                    <span class="px-3.5 py-1.5 rounded bg-[#3B0D14]/95 border border-[#881337] font-mono text-[11px] font-semibold uppercase tracking-[0.2em] leading-none text-[#FDA4AF] shadow-lg">
+                      NO DISPONIBLE
+                    </span>
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Título y Resumen Técnico -->
+              <div class="p-4">
+                <h3
+                  onclick="abrirModalProducto('${skuEsc}')"
+                  class="font-serif text-xl sm:text-2xl font-semibold text-offwhite leading-snug cursor-pointer hover:text-gold transition-colors"
+                >
+                  ${nombreEsc}
+                </h3>
+                <p class="font-mono text-[11px] text-steel mt-1.5 leading-relaxed line-clamp-2">
+                  ${resumenEsc}
+                </p>
+              </div>
+            </div>
+
+            <!-- Pie de tarjeta: Precio y Acciones Táctiles -->
+            <div class="px-4 py-3.5 border-t border-white/10 flex items-center justify-between gap-2 bg-obsidian/35">
+              <div>
+                <span class="font-mono text-[9px] uppercase tracking-[0.2em] leading-none text-steel block">VALOR</span>
+                <span class="font-mono text-base sm:text-lg font-semibold ${sinStock ? 'text-steel line-through' : 'text-gold'} tabular-nums mt-1 block">
+                  ${formatearPesos(prod.precio)}
+                </span>
+              </div>
+              ${accionHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =====================================================================
+       MODAL DE VISTA RÁPIDA / FICHA TÉCNICA
+       ===================================================================== */
+    function abrirModalProducto(sku) {
+      const prod = mapaProductosPorSku[sku];
+      if (!prod) return;
+
+      const modal = document.getElementById('modal-producto');
+      const mediaWrapper = document.getElementById('modal-media-wrapper');
+      const specs = interpretarEspecificaciones(prod);
+      const sinStock = prod.stock <= 0;
+      const esDestacado = !sinStock && skusDestacadosTop.has(prod.sku);
+
+      const skuEsc = escapeHTML(prod.sku);
+      const nombreEsc = escapeHTML(prod.nombre);
+      const imgEsc = escapeHTML(prod.imagen);
+
+      if (mediaWrapper) {
+        mediaWrapper.innerHTML = `
+          <img
+            src="${imgEsc}"
+            alt="${nombreEsc}"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            class="w-full h-full object-cover object-center ${sinStock ? 'grayscale-[55%]' : ''}"
+          />
+          <div class="hidden w-full h-full">
+            ${crearHtmlFallbackProducto(prod, true)}
+          </div>
+          ${esDestacado ? `
+            <span class="absolute top-3 left-3 inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded bg-gold text-obsidian font-mono text-[10px] font-bold uppercase tracking-[0.16em] leading-none shadow-md">
+              <span>★</span>
+              <span>DESTACADO</span>
+            </span>
+          ` : ''}
+          ${sinStock ? `
+            <div class="absolute inset-0 bg-obsidian/45 flex items-center justify-center pointer-events-none">
+              <span class="px-4 py-2 rounded bg-[#3B0D14]/95 border border-[#881337] font-mono text-xs font-semibold uppercase tracking-[0.2em] leading-none text-[#FDA4AF]">
+                NO DISPONIBLE
+              </span>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      document.getElementById('modal-ref').textContent = prod.sku;
+      document.getElementById('modal-categoria').textContent = obtenerLineaProducto(prod);
+      document.getElementById('modal-titulo').textContent = prod.nombre;
+      document.getElementById('modal-precio').textContent = formatearPesos(prod.precio);
+
+      const specsList = document.getElementById('modal-specs-list');
+      if (specsList) {
+        specsList.innerHTML = specs.filas.map((fila) => `
+          <div class="flex items-baseline justify-between gap-3 text-xs">
+            <span class="font-mono uppercase tracking-wider text-steel">${escapeHTML(fila.etiqueta)}:</span>
+            <span class="text-offwhite/90 text-right font-medium">${escapeHTML(fila.valor)}</span>
+          </div>
+        `).join('');
+      }
+
+      const stockIndicator = document.getElementById('modal-stock-indicator');
+      if (stockIndicator) {
+        if (sinStock) {
+          stockIndicator.className = 'mt-4 inline-flex items-center gap-2 text-xs text-rose-300 font-mono leading-none';
+          stockIndicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span><span>Sin stock disponible actualmente</span>`;
+        } else if (prod.stock === 1) {
+          stockIndicator.className = 'mt-4 inline-flex items-center gap-2 text-xs text-amber-300 font-mono leading-none';
+          stockIndicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span><span>Última unidad disponible en stock</span>`;
+        } else {
+          stockIndicator.className = 'mt-4 inline-flex items-center gap-2 text-xs text-emerald-400 font-mono leading-none';
+          stockIndicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span><span>Stock disponible: ${prod.stock} unidades</span>`;
+        }
+      }
+
+      const actionsContainer = document.getElementById('modal-actions-container');
+      if (actionsContainer) {
+        if (sinStock) {
+          const msgRep = encodeURIComponent(
+            `Hola ${CONFIG_CONTACTO.nombreMarca}! Vi en la web el modelo "${prod.nombre}" (${prod.sku}) que figura como No disponible. ¿Sabés cuándo vuelve a ingresar?`
+          );
+          actionsContainer.innerHTML = `
+            <button
+              type="button"
+              disabled
+              class="w-full min-h-[46px] px-4 rounded bg-white/5 border border-white/15 font-mono text-xs uppercase tracking-[0.14em] leading-none text-steel/60 cursor-not-allowed"
+            >
+              No disponible
+            </button>
+            <a
+              href="https://wa.me/${CONFIG_CONTACTO.whatsapp}?text=${msgRep}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full min-h-[44px] px-4 rounded bg-obsidian border border-gold/55 font-mono text-[11px] uppercase tracking-[0.14em] leading-none text-gold hover:bg-gold hover:text-obsidian inline-flex items-center justify-center transition-colors"
+            >
+              Consultar reposición por WhatsApp
+            </a>
+          `;
+        } else {
+          const msgConsulta = encodeURIComponent(
+            `Hola ${CONFIG_CONTACTO.nombreMarca}! Quisiera consultar por la pieza "${prod.nombre}" (${prod.sku}) publicada a ${formatearPesos(prod.precio)}.`
+          );
+          actionsContainer.innerHTML = `
+            <button
+              type="button"
+              onclick="agregarAlCarrito('${skuEsc}'); cerrarModalProducto();"
+              class="w-full min-h-[46px] px-4 rounded btn-gold-arch font-mono text-xs font-semibold uppercase tracking-[0.14em] gap-2"
+            >
+              <span>+ Agregar a la Bolsa</span>
+            </button>
+            <a
+              href="https://wa.me/${CONFIG_CONTACTO.whatsapp}?text=${msgConsulta}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full min-h-[44px] px-4 rounded bg-obsidian border border-gold/45 font-mono text-[11px] uppercase tracking-[0.14em] leading-none text-gold hover:bg-gold hover:text-obsidian inline-flex items-center justify-center transition-colors"
+            >
+              Consultar Pieza por WhatsApp
+            </a>
+          `;
+        }
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarModalProducto() {
+      const modal = document.getElementById('modal-producto');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /* =====================================================================
+       CARRITO DESLIZABLE CON CONTROL DE STOCK Y PERSISTENCIA
+       ===================================================================== */
+    function cargarCarritoDesdeStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CARRITO);
+        if (!raw) {
+          carrito = [];
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          carrito = parsed
+            .filter((item) => item && typeof item.sku === 'string' && Number.isFinite(Number(item.cantidad)) && Number(item.cantidad) > 0)
+            .map((item) => ({
+              sku: sanitizarSku(item.sku),
+              cantidad: Math.max(1, parseInt(item.cantidad, 10))
+            }));
+        }
+      } catch (e) {
+        carrito = [];
+      }
+    }
+
+    function guardarCarritoEnStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CARRITO, JSON.stringify(carrito));
+      } catch (e) {
+        // Ignorar si localStorage no está disponible
+      }
+    }
+
+    function validarCarritoContraStock() {
+      let huboAjusteStock = false;
+      let huboAgotados = false;
+
+      carrito = carrito
+        .filter((item) => Boolean(mapaProductosPorSku[item.sku]))
+        .map((item) => {
+          const prod = mapaProductosPorSku[item.sku];
+          if (prod.stock <= 0) {
+            huboAgotados = true;
+            return { sku: item.sku, cantidad: 1, agotado: true };
+          }
+          if (item.cantidad > prod.stock) {
+            huboAjusteStock = true;
+            return { sku: item.sku, cantidad: prod.stock, agotado: false };
+          }
+          return { sku: item.sku, cantidad: item.cantidad, agotado: false };
+        });
+
+      guardarCarritoEnStorage();
+
+      if (huboAgotados) {
+        mostrarToast('Aviso: una pieza de tu bolsa se quedó sin stock y fue marcada como No disponible.');
+      } else if (huboAjusteStock) {
+        mostrarToast('Aviso: ajustamos las cantidades de tu bolsa al stock disponible actual.');
+      }
+    }
+
+    function agregarAlCarrito(sku) {
+      const prod = mapaProductosPorSku[sku];
+      if (!prod) return;
+
+      if (prod.stock <= 0) {
+        mostrarToast(`"${prod.nombre}" figura como No disponible.`);
+        return;
+      }
+
+      const existente = carrito.find((item) => item.sku === sku);
+      if (existente) {
+        if (existente.cantidad >= prod.stock) {
+          mostrarToast(`Stock máximo alcanzado para ${prod.nombre} (${prod.stock} disp.).`);
+          return;
+        }
+        existente.cantidad += 1;
+        existente.agotado = false;
+      } else {
+        carrito.push({ sku, cantidad: 1, agotado: false });
+      }
+
+      guardarCarritoEnStorage();
+      renderizarCarrito();
+      mostrarToast(`Agregado: ${prod.nombre} (${prod.sku})`);
+    }
+
+    function cambiarCantidadCarrito(sku, delta) {
+      const index = carrito.findIndex((item) => item.sku === sku);
+      if (index === -1) return;
+
+      const prod = mapaProductosPorSku[sku];
+      if (!prod || prod.stock <= 0) {
+        carrito.splice(index, 1);
+        guardarCarritoEnStorage();
+        renderizarCarrito();
+        return;
+      }
+
+      const nuevaCantidad = carrito[index].cantidad + delta;
+
+      if (nuevaCantidad <= 0) {
+        carrito.splice(index, 1);
+      } else if (nuevaCantidad > prod.stock) {
+        mostrarToast(`Stock máximo disponible: ${prod.stock} ${prod.stock === 1 ? 'unidad' : 'unidades'}.`);
+        return;
+      } else {
+        carrito[index].cantidad = nuevaCantidad;
+      }
+
+      guardarCarritoEnStorage();
+      renderizarCarrito();
+    }
+
+    function eliminarDelCarrito(sku) {
+      carrito = carrito.filter((item) => item.sku !== sku);
+      guardarCarritoEnStorage();
+      renderizarCarrito();
+      mostrarToast('Pieza eliminada de la bolsa');
+    }
+
+    function vaciarCarrito() {
+      if (carrito.length === 0) return;
+      carrito = [];
+      guardarCarritoEnStorage();
+      renderizarCarrito();
+      mostrarToast('Bolsa vaciada');
+    }
+
+    function renderizarCarrito() {
+      const container = document.getElementById('cart-items-container');
+      const badge = document.getElementById('cart-badge');
+      const totalDisplay = document.getElementById('cart-total-display');
+      const btnEnviar = document.getElementById('btn-enviar-pedido-wsp');
+      const btnVaciar = document.getElementById('btn-vaciar-carrito');
+
+      const itemsActivos = carrito.filter((item) => {
+        const p = mapaProductosPorSku[item.sku];
+        return p && p.stock > 0;
+      });
+
+      const totalUnidades = itemsActivos.reduce((acc, item) => acc + item.cantidad, 0);
+      if (badge) badge.textContent = totalUnidades;
+
+      if (!container) return;
+
+      if (carrito.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-14 h-14 rounded-full bg-obsidian border border-gold/30 inline-flex items-center justify-center text-gold mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-serif text-2xl font-semibold text-offwhite">Tu bolsa está vacía</p>
+            <p class="text-xs text-steel max-w-xs mt-2 leading-relaxed">
+              Explorá La Bóveda y agregá los relojes o billeteras disponibles para armar tu pedido.
+            </p>
+            <button
+              type="button"
+              onclick="cerrarCarrito()"
+              class="mt-6 inline-flex items-center justify-center min-h-[44px] px-5 rounded border border-gold/50 font-mono text-[11px] uppercase tracking-[0.14em] leading-none text-gold hover:bg-gold hover:text-obsidian transition-colors"
+            >
+              Explorar Catálogo
+            </button>
+          </div>
+        `;
+        if (totalDisplay) totalDisplay.textContent = '$0';
+        if (btnEnviar) btnEnviar.classList.add('opacity-50', 'cursor-not-allowed');
+        if (btnVaciar) btnVaciar.classList.add('hidden');
+        return;
+      }
+
+      if (btnVaciar) btnVaciar.classList.remove('hidden');
+      if (btnEnviar) {
+        if (itemsActivos.length === 0) {
+          btnEnviar.classList.add('opacity-50', 'cursor-not-allowed');
+        } else {
+          btnEnviar.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+      }
+
+      let totalGeneral = 0;
+
+      container.innerHTML = carrito.map((item) => {
+        const prod = mapaProductosPorSku[item.sku];
+        if (!prod) return '';
+
+        const sinStock = prod.stock <= 0;
+        const skuEsc = escapeHTML(prod.sku);
+        const nombreEsc = escapeHTML(prod.nombre);
+        const imgEsc = escapeHTML(prod.imagen);
+
+        if (!sinStock) {
+          totalGeneral += prod.precio * item.cantidad;
+        }
+
+        const alcanzaMaxStock = item.cantidad >= prod.stock;
+
+        return `
+          <div class="p-3.5 rounded-xl bg-obsidian border ${sinStock ? 'border-[#881337]/70 opacity-75' : 'border-white/10'} flex gap-3.5 items-center">
+            <div class="w-16 h-16 rounded-lg overflow-hidden bg-graphite border border-white/10 shrink-0">
+              <img
+                src="${imgEsc}"
+                alt="${nombreEsc}"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-cover object-center ${sinStock ? 'grayscale' : ''}"
+              />
+              <div class="hidden w-full h-full flex items-center justify-center font-mono text-[9px] text-gold text-center p-1">
+                ${skuEsc}
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="font-mono text-[9px] tracking-[0.18em] leading-none text-gold block">${skuEsc}</span>
+                  <h4 class="font-serif text-lg font-semibold text-offwhite leading-tight truncate mt-0.5">
+                    ${nombreEsc}
+                  </h4>
+                </div>
+                <button
+                  type="button"
+                  onclick="eliminarDelCarrito('${skuEsc}')"
+                  aria-label="Eliminar ${nombreEsc}"
+                  class="w-8 h-8 rounded text-steel hover:text-red-400 hover:bg-white/5 inline-flex items-center justify-center shrink-0 transition-colors"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+
+              ${sinStock ? `
+                <div class="mt-2 flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded bg-[#3B0D14] border border-[#881337] font-mono text-[9px] uppercase tracking-wider leading-none text-[#FDA4AF]">
+                    No disponible (Agotado)
+                  </span>
+                  <button
+                    type="button"
+                    onclick="eliminarDelCarrito('${skuEsc}')"
+                    class="font-mono text-[10px] text-steel underline hover:text-offwhite"
+                  >
+                    Quitar
+                  </button>
+                </div>
+              ` : `
+                <div class="flex items-center justify-between gap-2 mt-2.5">
+                  <div>
+                    <span class="font-mono text-xs text-gold tabular-nums block">
+                      ${formatearPesos(prod.precio)} c/u
+                    </span>
+                    <span class="font-mono text-[9px] text-steel block">
+                      Disp: ${prod.stock} ${prod.stock === 1 ? 'unidad' : 'unidades'}
+                    </span>
+                  </div>
+
+                  <div class="inline-flex items-center rounded border border-white/15 bg-graphite">
+                    <button
+                      type="button"
+                      onclick="cambiarCantidadCarrito('${skuEsc}', -1)"
+                      aria-label="Disminuir cantidad"
+                      class="w-9 h-9 inline-flex items-center justify-center font-mono text-sm text-offwhite hover:text-gold transition-colors"
+                    >
+                      −
+                    </button>
+                    <span class="w-7 text-center font-mono text-xs font-semibold text-offwhite tabular-nums leading-none">
+                      ${item.cantidad}
+                    </span>
+                    <button
+                      type="button"
+                      onclick="cambiarCantidadCarrito('${skuEsc}', 1)"
+                      aria-label="Aumentar cantidad"
+                      class="w-9 h-9 inline-flex items-center justify-center font-mono text-sm ${alcanzaMaxStock ? 'text-steel/35 cursor-not-allowed' : 'text-offwhite hover:text-gold'} transition-colors"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (totalDisplay) {
+        totalDisplay.textContent = formatearPesos(totalGeneral);
+      }
+    }
+
+    function abrirCarrito() {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (!drawer || !backdrop) return;
+
+      backdrop.classList.remove('hidden');
+      drawer.classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarCarrito() {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (!drawer || !backdrop) return;
+
+      drawer.classList.add('translate-x-full');
+      backdrop.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * Arma el detalle completo del pedido y abre wa.me usando CONFIG_CONTACTO.
+     */
+    function enviarPedidoWhatsApp() {
+      const itemsDisponibles = carrito.filter((item) => {
+        const prod = mapaProductosPorSku[item.sku];
+        return prod && prod.stock > 0;
+      });
+
+      if (itemsDisponibles.length === 0) {
+        mostrarToast('Agregá al menos una pieza disponible antes de enviar el pedido.');
+        return;
+      }
+
+      const nombreCliente = (document.getElementById('cart-cliente-nombre')?.value || '').trim();
+      const modalidad = document.getElementById('cart-modalidad')?.value || 'Punto de encuentro / Retiro';
+
+      const lineas = [];
+      lineas.push(`Hola *${CONFIG_CONTACTO.nombreMarca}*! Quisiera realizar el siguiente pedido:`);
+      lineas.push('');
+
+      let totalPedido = 0;
+      itemsDisponibles.forEach((item, idx) => {
+        const prod = mapaProductosPorSku[item.sku];
+        const cantValida = Math.min(item.cantidad, prod.stock);
+        const subtotal = prod.precio * cantValida;
+        totalPedido += subtotal;
+
+        lineas.push(`${idx + 1}. *[${prod.sku}] ${prod.nombre}*`);
+        lineas.push(`   Cantidad: ${cantValida} x ${formatearPesos(prod.precio)} = *${formatearPesos(subtotal)}*`);
+      });
+
+      lineas.push('');
+      lineas.push(`*TOTAL ESTIMADO: ${formatearPesos(totalPedido)}*`);
+      if (nombreCliente) {
+        lineas.push(`Cliente: ${nombreCliente}`);
+      }
+      lineas.push(`Modalidad: ${modalidad}`);
+      lineas.push('');
+      lineas.push('Quedo atento para confirmar disponibilidad y coordinar. ¡Muchas gracias!');
+
+      const textoCodificado = encodeURIComponent(lineas.join('\n'));
+      const urlWhatsApp = `https://wa.me/${CONFIG_CONTACTO.whatsapp}?text=${textoCodificado}`;
+
+      mostrarToast('Abriendo WhatsApp con tu pedido...');
+      window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+    }
+
+    /* =====================================================================
+       MENÚ MÓVIL
+       ===================================================================== */
+    function cerrarMenuMovil() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('icon-menu-open');
+      const closeIcon = document.getElementById('icon-menu-close');
+      if (menu) menu.classList.add('hidden');
+      if (openIcon) openIcon.classList.remove('hidden');
+      if (closeIcon) closeIcon.classList.add('hidden');
+    }
+
+    /* =====================================================================
+       INICIALIZACIÓN AL CARGAR EL DOCUMENTO
+       ===================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      aplicarDatosContacto();
+      actualizarBarraProgresoScroll();
+      cargarCarritoDesdeStorage();
+
+      // Cargar catálogo base oficial ordenado de mayor precio a menor precio
+      establecerInventario(CATALOGO_BASE);
+
+      // Si CONFIG_DB.ENDPOINT_URL está configurado, sincronizar en vivo
+      if (esUrlEndpointSegura(CONFIG_DB.ENDPOINT_URL)) {
+        sincronizarInventario(false);
+        if (CONFIG_DB.TIEMPO_CACHE_MS >= 15000) {
+          setInterval(() => {
+            sincronizarInventario(false);
+          }, CONFIG_DB.TIEMPO_CACHE_MS);
+        }
+      }
+
+      // Buscador instantáneo por modelo o SKU
+      const inputBuscador = document.getElementById('input-buscador');
+      const btnLimpiar = document.getElementById('btn-limpiar-busqueda');
+      if (inputBuscador) {
+        inputBuscador.addEventListener('input', (e) => {
+          terminoBusqueda = e.target.value || '';
+          if (btnLimpiar) {
+            if (terminoBusqueda.trim().length > 0) {
+              btnLimpiar.classList.remove('hidden');
+              btnLimpiar.classList.add('inline-flex');
+            } else {
+              btnLimpiar.classList.add('hidden');
+              btnLimpiar.classList.remove('inline-flex');
+            }
+          }
+          renderizarCatalogo();
+        });
+      }
+
+      // Toggle Menú Móvil
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => {
+          const menu = document.getElementById('mobile-menu');
+          const openIcon = document.getElementById('icon-menu-open');
+          const closeIcon = document.getElementById('icon-menu-close');
+          const oculto = menu.classList.contains('hidden');
+
+          if (oculto) {
+            menu.classList.remove('hidden');
+            openIcon.classList.add('hidden');
+            closeIcon.classList.remove('hidden');
+          } else {
+            cerrarMenuMovil();
+          }
+        });
+      }
+
+      // Cierre de modal al hacer clic fuera
+      const modal = document.getElementById('modal-producto');
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) cerrarModalProducto();
+        });
+      }
+
+      // Cierre con tecla Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          cerrarModalProducto();
+          cerrarCarrito();
+        }
+      });
+
+      // Formulario de consulta rápida a WhatsApp
+      const formContacto = document.getElementById('form-contacto');
+      if (formContacto) {
+        formContacto.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nombre = document.getElementById('input-nombre').value.trim();
+          const interes = document.getElementById('input-interes').value;
+          const mensaje = document.getElementById('input-mensaje').value.trim();
+
+          if (!nombre || !mensaje) {
+            mostrarToast('Completá tu nombre y consulta para continuar.');
+            return;
+          }
+
+          const textoWhatsApp = encodeURIComponent(
+            `Hola ${CONFIG_CONTACTO.nombreMarca}, soy ${nombre}.\nLínea de interés: ${interes}\nConsulta: ${mensaje}`
+          );
+          mostrarToast('Redirigiendo a WhatsApp...');
+          window.open(`https://wa.me/${CONFIG_CONTACTO.whatsapp}?text=${textoWhatsApp}`, '_blank', 'noopener,noreferrer');
+          formContacto.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
