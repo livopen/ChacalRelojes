@@ -1,18 +1,20 @@
 module.exports = {
-  content: ['./index.html'],
+  content: ['./index.html', './js/**/*.js'],
   theme: {
     extend: {
       colors: {
-        obsidian: '#08080A',
-        graphite: '#111216',
-        graphiteLight: '#181A20',
-        ivory: '#F3EFE6',
-        ink: '#0E0E10',
-        gold: '#D4AF37',
-        goldBright: '#E5C158',
-        goldMuted: '#9E7B1E',
-        offwhite: '#F6F4EF',
-        steel: '#9CA3AF'
+        obsidian: '#050506',
+        graphite: '#111114',
+        graphiteLight: '#1A1A1F',
+        ivory: '#FAFAFA',
+        ink: '#09090B',
+        silver: '#E4E4E7',
+        silverBright: '#FFFFFF',
+        silverMuted: '#71717A',
+        beige: '#E6D7C3',
+        beigeLight: '#F2E9DC',
+        offwhite: '#F8F8FA',
+        steel: '#A1A1AA'
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
