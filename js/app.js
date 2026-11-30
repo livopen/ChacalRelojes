@@ -86,9 +86,9 @@ let inventarioActual = [];
 let mapaProductosPorSku = {};
 let skusDestacadosTop = new Set();
 let carrito = [];
-let filtroActivo = 'Todos';
+let filtroActivo = 'Destacados';
 let terminoBusqueda = '';
-let catalogoExpandido = false;
+let vistaCatalogoCompleto = false;
 let toastTimeoutId = null;
 let elementoFocoAnterior = null;
 
@@ -612,22 +612,31 @@ function renderizarFiltros() {
 
 function cambiarFiltro(nuevoFiltro) {
   filtroActivo = nuevoFiltro;
-  catalogoExpandido = false;
   renderizarFiltros();
   renderizarCatalogo();
 }
 
-function alternarDespliegueCatalogo() {
-  const estabaExpandido = catalogoExpandido;
-  catalogoExpandido = !catalogoExpandido;
-  renderizarCatalogo();
-
-  if (estabaExpandido) {
-    const seccionCatalogo = document.getElementById('catalogo');
-    if (seccionCatalogo) {
-      seccionCatalogo.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+function seleccionarVistaCatalogo(mostrarCatalogoCompleto) {
+  if (mostrarCatalogoCompleto) {
+    vistaCatalogoCompleto = true;
+    filtroActivo = 'Todos';
+    limpiarBusqueda();
+    renderizarFiltros();
+  } else {
+    restablecerVistaInicialCatalogo();
   }
+
+  const seccionCatalogo = document.getElementById('catalogo');
+  if (seccionCatalogo) {
+    seccionCatalogo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function restablecerVistaInicialCatalogo() {
+  vistaCatalogoCompleto = false;
+  filtroActivo = 'Destacados';
+  limpiarBusqueda();
+  renderizarFiltros();
 }
 
 function limpiarBusqueda() {
@@ -643,11 +652,7 @@ function limpiarBusqueda() {
 }
 
 function resetearFiltrosYBusqueda() {
-  filtroActivo = 'Todos';
-  catalogoExpandido = false;
-  limpiarBusqueda();
-  renderizarFiltros();
-  renderizarCatalogo();
+  restablecerVistaInicialCatalogo();
 }
 
 function obtenerProductosFiltrados() {
@@ -688,10 +693,29 @@ function renderizarCatalogo() {
   const resumenDisponibles = document.getElementById('resumen-disponibles');
   const contenedorToggle = document.getElementById('contenedor-toggle-catalogo');
   const textoToggle = document.getElementById('texto-toggle-catalogo');
-  const iconoToggle = document.getElementById('icono-toggle-catalogo');
+  const tituloCatalogo = document.getElementById('titulo-catalogo');
+  const catalogoEyebrow = document.getElementById('catalogo-eyebrow');
+  const btnVolverBoveda = document.getElementById('btn-volver-boveda');
+  const tituloSinResultados = document.getElementById('titulo-sin-resultados');
 
   if (!grid) return;
-  grid.classList.toggle('is-expanded', catalogoExpandido);
+  grid.classList.toggle('is-catalog-view', vistaCatalogoCompleto);
+  grid.setAttribute('aria-label', vistaCatalogoCompleto ? 'Productos del Catálogo' : 'Productos de La Bóveda');
+  if (tituloCatalogo) tituloCatalogo.textContent = vistaCatalogoCompleto ? 'Catálogo' : 'La Bóveda';
+  if (catalogoEyebrow) {
+    catalogoEyebrow.textContent = vistaCatalogoCompleto
+      ? 'CATÁLOGO OFICIAL // TODAS LAS PIEZAS'
+      : 'CATÁLOGO OFICIAL // MAYOR EXCLUSIVIDAD PRIMERO';
+  }
+  if (btnVolverBoveda) {
+    btnVolverBoveda.classList.toggle('hidden', !vistaCatalogoCompleto);
+    btnVolverBoveda.classList.toggle('inline-flex', vistaCatalogoCompleto);
+  }
+  if (tituloSinResultados) {
+    tituloSinResultados.textContent = vistaCatalogoCompleto
+      ? 'Sin coincidencias en el catálogo'
+      : 'Sin coincidencias en La Bóveda';
+  }
 
   const dispTotal = inventarioActual.filter((p) => p.stock > 0).length;
   const agotadosTotal = inventarioActual.length - dispTotal;
@@ -704,7 +728,7 @@ function renderizarCatalogo() {
   const limiteInicial = obtenerLimiteInicialPorViewport();
 
   const listaVisible =
-    hayBusquedaActiva || catalogoExpandido
+    hayBusquedaActiva || vistaCatalogoCompleto
       ? listaFiltrada
       : listaFiltrada.slice(0, limiteInicial);
 
@@ -718,19 +742,12 @@ function renderizarCatalogo() {
     }
   }
 
-  if (contenedorToggle && textoToggle && iconoToggle) {
-    if (hayBusquedaActiva || listaFiltrada.length <= limiteInicial) {
+  if (contenedorToggle && textoToggle) {
+    if (vistaCatalogoCompleto || hayBusquedaActiva) {
       contenedorToggle.classList.add('hidden');
     } else {
       contenedorToggle.classList.remove('hidden');
-      if (!catalogoExpandido) {
-        const restantes = listaFiltrada.length - listaVisible.length;
-        textoToggle.textContent = `Ver catálogo completo (+${restantes} ${restantes === 1 ? 'pieza más' : 'piezas más'})`;
-        iconoToggle.classList.remove('rotate-180');
-      } else {
-        textoToggle.textContent = 'Mostrar menos (solo destacados)';
-        iconoToggle.classList.add('rotate-180');
-      }
+      textoToggle.textContent = 'Ver catálogo completo';
     }
   }
 
@@ -1492,14 +1509,22 @@ document.addEventListener('click', (e) => {
       }
       break;
     }
+    case 'show-vault':
+      seleccionarVistaCatalogo(false);
+      if (trigger.dataset.closeMobile === 'true') cerrarMenuMovil();
+      break;
+    case 'reset-home':
+      restablecerVistaInicialCatalogo();
+      break;
+    case 'show-catalog':
+      seleccionarVistaCatalogo(true);
+      if (trigger.dataset.closeMobile === 'true') cerrarMenuMovil();
+      break;
     case 'sync-stock':
       sincronizarInventario(true);
       break;
     case 'clear-search':
       limpiarBusqueda();
-      break;
-    case 'toggle-catalog':
-      alternarDespliegueCatalogo();
       break;
     case 'reset-filters':
       resetearFiltrosYBusqueda();
@@ -1563,7 +1588,7 @@ window.addEventListener(
       cerrarMenuMovil();
     }
     ultimoAnchoViewport = anchoActual;
-    if (cruzoBreakpointSm && !catalogoExpandido) {
+    if (cruzoBreakpointSm && !vistaCatalogoCompleto) {
       renderizarCatalogo();
     }
   },

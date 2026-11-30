@@ -43,7 +43,7 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
         <!-- Logo 'CHACAL.RELOJES' a la izquierda -->
-        <a href="#inicio" class="inline-flex items-center gap-2 sm:gap-3 group focus:outline-none min-w-0">
+        <a href="#inicio" data-action="reset-home" class="inline-flex items-center gap-2 sm:gap-3 group focus:outline-none min-w-0">
           <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white/30 bg-obsidian overflow-hidden inline-flex items-center justify-center shrink-0 group-hover:border-white transition-colors">
             <img src="img/logochico.jpg" alt="Logo Chacal.Relojes" class="w-full h-full object-cover" />
           </div>
@@ -58,20 +58,20 @@
         </a>
 
         <!-- Navegación Central Desktop -->
-        <nav class="hidden lg:flex items-center justify-center gap-1" aria-label="Navegación principal">
-          <a href="#catalogo" data-action="select-filter" data-filter="Todos" class="inline-flex items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none text-offwhite/75 hover:text-silverBright transition-colors">
-            La Bóveda
+        <nav class="hidden xl:flex items-center justify-center gap-1" aria-label="Navegación principal">
+          <a href="#catalogo" data-action="show-catalog" class="inline-flex shrink-0 items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none whitespace-nowrap text-offwhite/75 hover:text-silverBright transition-colors">
+            Catálogo
           </a>
-          <a href="#catalogo" data-action="select-filter" data-filter="Destacados" class="inline-flex items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none text-offwhite/75 hover:text-silverBright transition-colors">
+          <a href="#catalogo" data-action="select-filter" data-filter="Destacados" class="inline-flex shrink-0 items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none whitespace-nowrap text-offwhite/75 hover:text-silverBright transition-colors">
             Destacados
           </a>
-          <a href="#catalogo" data-action="select-filter" data-filter="Casio Vintage" class="inline-flex items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none text-offwhite/75 hover:text-silverBright transition-colors">
+          <a href="#catalogo" data-action="select-filter" data-filter="Casio Vintage" class="inline-flex shrink-0 items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none whitespace-nowrap text-offwhite/75 hover:text-silverBright transition-colors">
             Casio Vintage
           </a>
-          <a href="#servicios" class="inline-flex items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none text-offwhite/75 hover:text-silverBright transition-colors">
+          <a href="#servicios" class="inline-flex shrink-0 items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none whitespace-nowrap text-offwhite/75 hover:text-silverBright transition-colors">
             Taller &amp; Oficio
           </a>
-          <a href="#contacto" class="inline-flex items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none text-offwhite/75 hover:text-silverBright transition-colors">
+          <a href="#contacto" class="inline-flex shrink-0 items-center justify-center h-11 px-3.5 text-xs uppercase tracking-[0.16em] leading-none whitespace-nowrap text-offwhite/75 hover:text-silverBright transition-colors">
             Contacto
           </a>
         </nav>
@@ -106,7 +106,7 @@
             aria-expanded="false"
             aria-controls="mobile-menu"
             aria-label="Abrir menú de navegación"
-            class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-white/15 bg-graphite text-offwhite hover:text-silverBright hover:border-white/50 transition-colors"
+            class="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-white/15 bg-graphite text-offwhite hover:text-silverBright hover:border-white/50 transition-colors"
           >
             <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
@@ -120,9 +120,9 @@
     </div>
 
     <!-- Menú Desplegable Móvil -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-graphite border-b border-white/15 px-4 pt-3 pb-6 space-y-1.5">
-      <a href="#catalogo" data-action="select-filter" data-filter="Todos" data-close-mobile="true" class="flex items-center justify-between min-h-[44px] px-4 py-3 rounded text-sm font-medium text-offwhite hover:bg-obsidian hover:text-silverBright transition-colors">
-        <span class="leading-none">La Bóveda — Catálogo</span>
+    <div id="mobile-menu" class="hidden xl:hidden bg-graphite border-b border-white/15 px-4 pt-3 pb-6 space-y-1.5">
+      <a href="#catalogo" data-action="show-catalog" data-close-mobile="true" class="flex items-center justify-between min-h-[44px] px-4 py-3 rounded text-sm font-medium text-offwhite hover:bg-obsidian hover:text-silverBright transition-colors">
+        <span class="leading-none">Catálogo</span>
         <span class="font-mono text-xs leading-none text-steel">01</span>
       </a>
       <a href="#catalogo" data-action="select-filter" data-filter="Destacados" data-close-mobile="true" class="flex items-center justify-between min-h-[44px] px-4 py-3 rounded text-sm font-medium text-offwhite hover:bg-obsidian hover:text-silverBright transition-colors">
@@ -197,6 +197,7 @@
           <div class="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 mt-5 sm:mt-8">
             <a
               href="#catalogo"
+              data-action="show-catalog"
               class="min-h-[48px] px-7 py-3.5 rounded btn-mono-arch font-mono text-xs font-semibold uppercase tracking-[0.15em] gap-2.5"
             >
               <span>Explorar Catálogo</span>
@@ -305,6 +306,7 @@
                 </div>
                 <a
                   href="#catalogo"
+                  data-action="show-catalog"
                   aria-label="Ver catálogo"
                   class="w-8 h-8 sm:w-9 sm:h-9 rounded border border-white/35 bg-white/10 text-silverBright inline-flex items-center justify-center shrink-0 hover:bg-silverBright hover:text-obsidian transition-colors"
                 >
@@ -375,16 +377,25 @@
       <!-- Encabezado con Estado de Sincronización de Base de Datos -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-white/10">
         <div>
-          <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-steel block">
+          <span id="catalogo-eyebrow" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-steel block">
             CATÁLOGO OFICIAL // MAYOR EXCLUSIVIDAD PRIMERO
           </span>
-          <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-silverBright mt-2 leading-none">
+          <h2 id="titulo-catalogo" class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-silverBright mt-2 leading-none">
             La Bóveda
           </h2>
         </div>
 
-        <!-- Barra de Estado de Base de Datos + Botón Manual Actualizar Stock -->
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            id="btn-volver-boveda"
+            data-action="show-vault"
+            class="hidden items-center justify-center gap-2 min-h-[44px] px-3.5 rounded bg-graphite border border-white/30 text-silverBright hover:bg-silverBright hover:text-obsidian font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] leading-none transition-colors"
+          >
+            ← La Bóveda
+          </button>
+
+          <!-- Barra de Estado de Base de Datos + Botón Manual Actualizar Stock -->
           <div
             id="db-status-pill"
             class="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 rounded bg-graphite border border-white/15"
@@ -469,24 +480,24 @@
         <!-- Renderizado dinámico seguro desde JavaScript -->
       </div>
 
-      <!-- Botón Destacado de Despliegue Progresivo -->
+      <!-- Acceso al catálogo completo -->
       <div id="contenedor-toggle-catalogo" class="mt-8 sm:mt-10 flex flex-col items-center justify-center">
         <button
           type="button"
           id="btn-toggle-catalogo"
-          data-action="toggle-catalog"
+          data-action="show-catalog"
           class="w-full sm:w-auto min-h-[50px] px-7 py-3.5 rounded-xl bg-graphite border border-white/35 hover:bg-silverBright hover:text-obsidian text-silverBright font-mono text-xs font-semibold uppercase tracking-[0.14em] leading-none inline-flex items-center justify-center gap-3 shadow-lg transition-all"
         >
-          <span id="texto-toggle-catalogo">Ver catálogo completo (+40 piezas más)</span>
-          <svg id="icono-toggle-catalogo" class="w-4 h-4 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          <span id="texto-toggle-catalogo">Ver catálogo completo</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7" />
           </svg>
         </button>
       </div>
 
       <!-- Estado vacío si la búsqueda no coincide con ninguna pieza -->
       <div id="estado-sin-resultados" class="hidden py-14 px-4 text-center rounded-xl bg-graphite border border-white/10">
-        <p class="font-serif text-2xl sm:text-3xl font-semibold text-silverBright">Sin coincidencias en La Bóveda</p>
+        <p id="titulo-sin-resultados" class="font-serif text-2xl sm:text-3xl font-semibold text-silverBright">Sin coincidencias en La Bóveda</p>
         <p class="text-sm text-steel max-w-md mx-auto mt-2">
           No encontramos piezas con ese filtro o término de búsqueda. Probá limpiando el buscador o seleccionando "Todos".
         </p>
@@ -777,7 +788,7 @@
         </p>
       </div>
       <nav class="flex flex-wrap items-center justify-center gap-5 sm:gap-6 font-mono text-[11px] uppercase tracking-wider leading-none text-steel">
-        <a href="#inicio" class="hover:text-silverBright transition-colors">Inicio</a>
+        <a href="#inicio" data-action="reset-home" class="hover:text-silverBright transition-colors">Inicio</a>
         <a href="#catalogo" class="hover:text-silverBright transition-colors">La Bóveda</a>
         <a href="#servicios" class="hover:text-silverBright transition-colors">Taller</a>
         <a href="#contacto" class="hover:text-silverBright transition-colors">Contacto</a>

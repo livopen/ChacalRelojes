@@ -42,14 +42,14 @@ html, body {
     scroll-snap-align: start;
   }
 
-  .product-carousel.is-expanded {
+  .product-carousel.is-catalog-view {
     display: grid;
     overflow-x: visible;
     padding-bottom: 0;
     scroll-snap-type: none;
   }
 
-  .product-carousel.is-expanded > article {
+  .product-carousel.is-catalog-view > article {
     flex: initial;
     max-width: none;
     scroll-snap-align: none;
