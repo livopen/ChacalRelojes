@@ -691,6 +691,7 @@ function renderizarCatalogo() {
   const iconoToggle = document.getElementById('icono-toggle-catalogo');
 
   if (!grid) return;
+  grid.classList.toggle('is-expanded', catalogoExpandido);
 
   const dispTotal = inventarioActual.filter((p) => p.stock > 0).length;
   const agotadosTotal = inventarioActual.length - dispTotal;

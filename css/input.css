@@ -26,6 +26,36 @@ html, body {
   display: none;
 }
 
+@media (max-width: 639px) {
+  .product-carousel {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .product-carousel > article {
+    flex: 0 0 84%;
+    max-width: 22rem;
+    scroll-snap-align: start;
+  }
+
+  .product-carousel.is-expanded {
+    display: grid;
+    overflow-x: visible;
+    padding-bottom: 0;
+    scroll-snap-type: none;
+  }
+
+  .product-carousel.is-expanded > article {
+    flex: initial;
+    max-width: none;
+    scroll-snap-align: none;
+  }
+}
+
 #scroll-progress-track {
   position: fixed;
   top: 0;
