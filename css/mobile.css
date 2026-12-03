@@ -4,6 +4,25 @@
   }
 }
 
+@media (max-width: 1023px) {
+  .hero-layout {
+    row-gap: 0;
+  }
+
+  .hero-editorial-content {
+    display: contents;
+  }
+
+  .hero-product-visual {
+    order: 1;
+    margin-top: 1.5rem;
+  }
+
+  .hero-actions {
+    order: 2;
+  }
+}
+
 @media (max-width: 767px) {
   .services-cards {
     display: flex;
