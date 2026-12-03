@@ -91,6 +91,9 @@ let terminoBusqueda = '';
 let vistaCatalogoCompleto = false;
 let toastTimeoutId = null;
 let elementoFocoAnterior = null;
+let imagenesModal = [];
+let indiceImagenModal = 0;
+let generacionGaleriaModal = 0;
 
 /* =====================================================================
    UTILIDADES DE SEGURIDAD Y FORMATEO
@@ -115,6 +118,29 @@ function escapeHTML(valor) {
 function sanitizarSku(rawSku) {
   const limpio = String(rawSku || '').trim().toUpperCase().replace(/[^A-Z0-9\-_]/g, '');
   return limpio || 'SKU-GEN';
+}
+
+function buscarImagenLocal(rutaBase, alEncontrar, alFaltar) {
+  const extensiones = ['jpg', 'jpeg', 'png', 'webp'];
+  let indiceExtension = 0;
+
+  function probarExtension() {
+    if (indiceExtension >= extensiones.length) {
+      alFaltar();
+      return;
+    }
+
+    const ruta = `${rutaBase}.${extensiones[indiceExtension]}`;
+    const prueba = new Image();
+    prueba.onload = () => alEncontrar(ruta);
+    prueba.onerror = () => {
+      indiceExtension += 1;
+      probarExtension();
+    };
+    prueba.src = ruta;
+  }
+
+  probarExtension();
 }
 
 /**
@@ -142,6 +168,7 @@ function normalizarProductoPublico(rawItem, indiceOriginal = 0) {
     stock,
     precio,
     imagen: `img/${sku}.jpg`,
+    imagenAlternativa: `img/${sku}-2`,
     ordenOriginal: indiceOriginal
   };
 }
@@ -191,6 +218,50 @@ function aplicarFallbackImagen(imgEl) {
   if (fallback) {
     fallback.classList.remove('hidden');
   }
+}
+
+function actualizarControlesGaleriaModal() {
+  const controls = document.getElementById('modal-gallery-controls');
+  const counter = document.getElementById('modal-image-count');
+  if (!controls || !counter) return;
+
+  controls.classList.toggle('hidden', imagenesModal.length < 2);
+  counter.textContent = `${indiceImagenModal + 1} / ${imagenesModal.length}`;
+}
+
+function mostrarImagenGaleriaModal(indice) {
+  if (!Number.isInteger(indice) || indice < 0 || indice >= imagenesModal.length) return;
+
+  const image = document.querySelector('#modal-media-wrapper img[data-modal-gallery-image]');
+  if (!image) return;
+
+  indiceImagenModal = indice;
+  image.dataset.fallbackApplied = 'false';
+  image.classList.remove('hidden');
+  const fallback = image.nextElementSibling;
+  if (fallback) fallback.classList.add('hidden');
+  image.src = imagenesModal[indice];
+  actualizarControlesGaleriaModal();
+}
+
+function navegarGaleriaModal(direccion) {
+  if (imagenesModal.length < 2) return;
+  const siguienteIndice = (indiceImagenModal + direccion + imagenesModal.length) % imagenesModal.length;
+  mostrarImagenGaleriaModal(siguienteIndice);
+}
+
+function descubrirImagenesGaleriaModal(prod, numero, generacion) {
+  if (generacion !== generacionGaleriaModal) return;
+
+  const rutaBase = numero === 2 ? prod.imagenAlternativa : `img/${prod.sku}-${numero}`;
+  buscarImagenLocal(rutaBase, (ruta) => {
+    if (generacion !== generacionGaleriaModal) return;
+    imagenesModal.push(ruta);
+    actualizarControlesGaleriaModal();
+    descubrirImagenesGaleriaModal(prod, numero + 1, generacion);
+  }, () => {
+    if (generacion === generacionGaleriaModal) actualizarControlesGaleriaModal();
+  });
 }
 
 /* =====================================================================
@@ -773,6 +844,7 @@ function renderizarCatalogo() {
     const lineaEsc = escapeHTML(linea);
     const resumenEsc = escapeHTML(specs.resumenCorto);
     const imgEsc = escapeHTML(prod.imagen);
+    const imgAlternativaEsc = escapeHTML(prod.imagenAlternativa);
 
     let badgeStockHtml = '';
     if (sinStock) {
@@ -871,12 +943,17 @@ function renderizarCatalogo() {
             aria-label="Ver ficha técnica de ${nombreEsc}"
             class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 group"
           >
-            <div class="relative aspect-[4/3] overflow-hidden bg-obsidian">
+            <div
+              class="relative aspect-[4/3] overflow-hidden bg-obsidian"
+              data-primary-image="${imgEsc}"
+              data-hover-image="${imgAlternativaEsc}"
+            >
               <img
                 src="${imgEsc}"
                 alt="${nombreEsc}"
                 loading="lazy"
                 data-fallback-img="true"
+                data-product-card-image="true"
                 class="w-full h-full object-cover object-center transition-transform duration-500 ${sinStock ? 'grayscale-[55%]' : 'group-hover:scale-105'}"
               />
               <div class="hidden w-full h-full">
@@ -939,6 +1016,9 @@ function abrirModalProducto(sku) {
   const skuEsc = escapeHTML(prod.sku);
   const nombreEsc = escapeHTML(prod.nombre);
   const imgEsc = escapeHTML(prod.imagen);
+  const generacionGaleria = ++generacionGaleriaModal;
+  imagenesModal = [prod.imagen];
+  indiceImagenModal = 0;
 
   if (mediaWrapper) {
     mediaWrapper.innerHTML = `
@@ -946,10 +1026,36 @@ function abrirModalProducto(sku) {
         src="${imgEsc}"
         alt="${nombreEsc}"
         data-fallback-img="true"
-        class="w-full h-full object-cover object-center ${sinStock ? 'grayscale-[55%]' : ''}"
+        data-modal-gallery-image="true"
+        class="modal-product-image ${sinStock ? 'grayscale-[55%]' : ''}"
       />
-      <div class="hidden w-full h-full">
+      <div class="modal-product-fallback hidden absolute inset-0 w-full h-full flex items-center justify-center">
         ${crearHtmlFallbackProducto(prod, true)}
+      </div>
+      <div id="modal-gallery-controls" role="group" aria-label="Navegación de fotos" class="modal-gallery-controls hidden absolute z-10 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          data-action="previous-modal-image"
+          aria-label="Ver foto anterior"
+          class="w-11 h-11 rounded bg-obsidian/90 border border-white/25 text-offwhite hover:text-silverBright hover:border-white inline-flex items-center justify-center transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <span id="modal-image-count" aria-live="polite" aria-atomic="true" class="px-3 py-2 rounded bg-obsidian/90 border border-white/20 font-mono text-xs text-silverBright tabular-nums">
+          1 / 1
+        </span>
+        <button
+          type="button"
+          data-action="next-modal-image"
+          aria-label="Ver foto siguiente"
+          class="w-11 h-11 rounded bg-obsidian/90 border border-white/25 text-offwhite hover:text-silverBright hover:border-white inline-flex items-center justify-center transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
       </div>
       ${esDestacado ? `
         <span class="absolute top-3 left-3 inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded bg-silverBright text-obsidian font-mono text-[10px] font-bold uppercase tracking-[0.16em] leading-none shadow-md">
@@ -965,6 +1071,8 @@ function abrirModalProducto(sku) {
         </div>
       ` : ''}
     `;
+    actualizarControlesGaleriaModal();
+    descubrirImagenesGaleriaModal(prod, 2, generacionGaleria);
   }
 
   document.getElementById('modal-ref').textContent = prod.sku;
@@ -1056,6 +1164,9 @@ function abrirModalProducto(sku) {
 function cerrarModalProducto() {
   const modal = document.getElementById('modal-producto');
   if (!modal || modal.classList.contains('hidden')) return;
+  generacionGaleriaModal += 1;
+  imagenesModal = [];
+  indiceImagenModal = 0;
   modal.classList.add('hidden');
   modal.classList.remove('flex');
   document.body.style.overflow = '';
@@ -1535,6 +1646,12 @@ document.addEventListener('click', (e) => {
     case 'close-modal':
       cerrarModalProducto();
       break;
+    case 'previous-modal-image':
+      navegarGaleriaModal(-1);
+      break;
+    case 'next-modal-image':
+      navegarGaleriaModal(1);
+      break;
     case 'add-to-cart':
       if (sku) agregarAlCarrito(sku);
       break;
@@ -1561,6 +1678,41 @@ document.addEventListener('click', (e) => {
     default:
       break;
   }
+});
+
+document.addEventListener('pointerover', (e) => {
+  if (e.pointerType === 'touch' || !(e.target instanceof Element)) return;
+  const media = e.target.closest('[data-hover-image]');
+  if (!media || (e.relatedTarget instanceof Node && media.contains(e.relatedTarget))) return;
+
+  const image = media.querySelector('img[data-product-card-image]');
+  if (!image || media.dataset.hoverAvailable === 'false') return;
+
+  if (media.dataset.hoverAvailable === 'true') {
+    image.src = media.dataset.hoverImage;
+    return;
+  }
+  if (media.dataset.hoverAvailable === 'loading') return;
+
+  media.dataset.hoverAvailable = 'loading';
+  media.dataset.hoverAvailable = 'loading';
+  buscarImagenLocal(media.dataset.hoverImage.replace(/\.(?:jpg|jpeg|png|webp)$/i, ''), (ruta) => {
+    media.dataset.hoverImage = ruta;
+    media.dataset.hoverAvailable = 'true';
+    if (media.matches(':hover')) image.src = ruta;
+  }, () => {
+    media.dataset.hoverAvailable = 'false';
+  });
+});
+
+document.addEventListener('pointerout', (e) => {
+  if (e.pointerType === 'touch' || !(e.target instanceof Element)) return;
+  const media = e.target.closest('[data-hover-image]');
+  if (!media || (e.relatedTarget instanceof Node && media.contains(e.relatedTarget))) return;
+  if (media.dataset.hoverAvailable !== 'true') return;
+
+  const image = media.querySelector('img[data-product-card-image]');
+  if (image) image.src = media.dataset.primaryImage;
 });
 
 let ultimoAnchoViewport = window.innerWidth;
@@ -1711,6 +1863,12 @@ document.addEventListener('DOMContentLoaded', () => {
       cerrarModalProducto();
       cerrarCarrito();
       cerrarMenuMovil();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const modal = document.getElementById('modal-producto');
+      if (modal && !modal.classList.contains('hidden') && imagenesModal.length > 1) {
+        e.preventDefault();
+        navegarGaleriaModal(e.key === 'ArrowRight' ? 1 : -1);
+      }
     }
   });
 
