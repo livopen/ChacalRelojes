@@ -26,6 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/modal.css" />
 </head>
 <body class="selection:bg-silverBright selection:text-obsidian">
 
@@ -266,7 +267,7 @@
             >
               <!-- REEMPLAZAR IMAGEN AQUÍ: Guardá tu foto principal como img/hero-reloj.jpg -->
               <img
-                src="img/hero-reloj.jpg"
+                src="img/imagenDestacada.jpg"
                 alt="Reloj destacado Chacal.Relojes"
                 data-fallback-img="true"
                 class="w-full h-full object-cover object-center transition-transform duration-700"
@@ -475,7 +476,7 @@
         </span>
       </div>
 
-      <!-- REEMPLAZAR IMAGEN AQUÍ: Cada producto busca su fotografía en img/PROD-01.jpg ... img/PROD-44.jpg. -->
+      <!-- Fotos: img/PROD-XX.jpg y adicionales img/PROD-XX-2, -3, etc. (.jpg, .jpeg, .png o .webp). -->
       <div id="grid-productos" class="product-carousel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" role="region" aria-label="Productos de La Bóveda">
         <!-- Renderizado dinámico seguro desde JavaScript -->
       </div>
@@ -806,7 +807,7 @@
     aria-labelledby="modal-titulo"
     class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm overflow-y-auto"
   >
-    <div class="relative w-full max-w-2xl rounded-xl bg-graphite border border-white/30 shadow-2xl overflow-hidden my-auto">
+    <div class="modal-product-dialog relative w-full max-w-4xl rounded-xl bg-graphite border border-white/30 shadow-2xl overflow-hidden my-auto">
 
       <!-- Botón Cerrar Táctil -->
       <button
@@ -822,7 +823,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2">
         <!-- Imagen del Producto o Fallback SVG -->
-        <div id="modal-media-wrapper" class="aspect-[4/3] md:aspect-square bg-obsidian border-b md:border-b-0 md:border-r border-white/10 relative overflow-hidden">
+        <div id="modal-media-wrapper" class="modal-product-media bg-obsidian border-b md:border-b-0 md:border-r border-white/10 relative overflow-hidden">
           <!-- Renderizado seguro desde JS -->
         </div>
 
