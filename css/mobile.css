@@ -1,0 +1,29 @@
+@media (max-width: 639px) {
+  .featured-hero-frame {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 767px) {
+  .services-cards {
+    display: flex;
+    gap: 1rem;
+    margin-right: -0.25rem;
+    margin-left: -0.25rem;
+    padding: 1.5rem 0.25rem 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .services-cards > div {
+    flex: 0 0 min(82vw, 22rem);
+    max-width: 22rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(9, 9, 11, 0.15);
+    border-radius: 0.75rem;
+    background: #fff;
+    scroll-snap-align: start;
+  }
+}
