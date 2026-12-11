@@ -329,7 +329,7 @@
   <!-- =====================================================================
        CINTA HORIZONTAL CONTINUA (MARQUEE CENTRADA VERTICALMENTE)
        ===================================================================== -->
-  <div class="w-full bg-graphite border-b border-white/15 py-3 overflow-hidden select-none" aria-hidden="true">
+  <div class="marquee-strip w-full bg-graphite border-b border-white/15 py-3 overflow-hidden select-none" aria-hidden="true">
     <div class="marquee-track">
       <div class="inline-flex items-center">
         <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-silverBright px-5 sm:px-6">
@@ -377,7 +377,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Encabezado con Estado de Sincronización de Base de Datos -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-white/10">
+      <div class="catalog-header flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-white/10">
         <div>
           <span id="catalogo-eyebrow" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] leading-none text-steel block">
             CATÁLOGO OFICIAL // MAYOR EXCLUSIVIDAD PRIMERO
@@ -387,7 +387,7 @@
           </h2>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        <div class="catalog-header-actions flex flex-wrap items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             id="btn-volver-boveda"
@@ -413,20 +413,21 @@
             type="button"
             id="btn-sync-stock"
             data-action="sync-stock"
+            aria-label="Actualizar stock"
             class="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 sm:px-4 rounded bg-graphite border border-white/30 text-silverBright hover:bg-silverBright hover:text-obsidian font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] leading-none transition-colors"
           >
             <svg id="icon-sync-spin" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
-            <span>Actualizar stock</span>
+            <span>Actualizar<span class="hidden sm:inline"> stock</span></span>
           </button>
         </div>
       </div>
 
       <!-- Buscador Instantáneo por Modelo o SKU + Contador de Piezas -->
-      <div class="mt-5 sm:mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div class="relative flex-1 max-w-xl">
-          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-steel">
+      <div class="catalog-search-row mt-5 sm:mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="relative flex-1 min-w-0 max-w-xl">
+          <div class="catalog-search-icon absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-steel">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
             </svg>
@@ -448,8 +449,8 @@
           </button>
         </div>
 
-        <div class="flex items-center justify-between sm:justify-end gap-2.5">
-          <div class="inline-flex items-center justify-center h-11 px-3.5 rounded-lg bg-graphite border border-white/10">
+        <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+          <div class="catalog-counter-pill inline-flex items-center justify-center h-11 px-3.5 rounded-lg bg-graphite border border-white/10">
             <span id="contador-piezas" class="font-mono text-[11px] uppercase tracking-[0.14em] leading-none text-silverBright tabular-nums">
               MOSTRANDO 4 DE 44
             </span>
@@ -468,7 +469,7 @@
       </div>
 
       <!-- Nota informativa de ordenamiento y disponibilidad -->
-      <div class="mb-5 sm:mb-6 px-3.5 py-2.5 rounded-lg bg-graphite/60 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-steel">
+      <div class="catalog-curated-note mb-5 sm:mb-6 px-3.5 py-2.5 rounded-lg bg-graphite/60 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-steel">
         <span class="font-mono text-[10px] sm:text-[11px]">
           <strong class="text-silverBright">Orden curado:</strong> Piezas exclusivas de mayor valor primero; sin stock al final.
         </span>
